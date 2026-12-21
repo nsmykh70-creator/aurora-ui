@@ -1,0 +1,14 @@
+/* Aurora UI 4.5 — layers, reusable blocks, free positioning and rich styling */
+.a45-layer-panel{display:grid;gap:7px;padding:0 0 12px;border-bottom:1px solid var(--a-border)}
+.a45-layer-panel>b,.a45-section-title{font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--a-text-muted)}
+.a45-layer-list{display:grid;gap:3px;max-height:210px;overflow:auto}
+.a45-layer{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:7px 7px 7px calc(7px + var(--a45-depth)*12px);border:1px solid transparent;border-radius:7px;background:transparent;color:var(--a-text);text-align:left;cursor:pointer}
+.a45-layer span{font-size:10px;font-weight:750}.a45-layer small{max-width:54%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;color:var(--a-text-muted)}
+.a45-layer:hover,.a45-layer.is-active{border-color:#b9cdfd;background:#edf3ff;color:#285ac6}
+.a45-selected-head{display:grid;gap:7px}.a45-selected-head>b{font-size:12px}.a45-selected-head>div{display:flex;flex-wrap:wrap;gap:5px}.a45-selected-head button,.a45-save-reusable{padding:7px 8px;border:1px solid var(--a-border);border-radius:7px;background:var(--a-surface);color:var(--a-text);font-size:9px;font-weight:750;cursor:pointer}.a45-selected-head button:hover,.a45-save-reusable:hover{border-color:var(--a-primary);color:var(--a-primary)}
+.a45-section-title{padding-top:10px;margin-top:3px;border-top:1px solid var(--a-border)}.a45-two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.a45-inspector-placeholder{font-size:10px;color:var(--a-text-muted)}.a45-reusable{display:grid;gap:4px}.a45-reusable button{padding:7px;border:1px solid var(--a-border);border-radius:7px;background:var(--a-surface);color:var(--a-text);text-align:left;font-size:10px;cursor:pointer}
+.a45-layer-panel small{font-size:10px;color:var(--a-text-muted)}.a42-canvas{position:relative;isolation:isolate}.a44-node[style*="position:absolute"]{z-index:3;min-width:40px}.a44-node--image img{display:block;max-width:100%;height:auto;border-radius:inherit}.a44-node--svg svg{display:block;max-width:100%;height:auto}
+.a44-node--image,.a44-node--svg{min-height:44px}.a44-node--image img{pointer-events:none}.a44-node--svg svg{pointer-events:none}
+@media(max-width:600px){.a45-selected-head>div button{flex:1}.a45-layer small{max-width:46%}}
+.a44-node--section,.a44-node--container,.a44-node--columns,.a44-node--grid{position:relative}

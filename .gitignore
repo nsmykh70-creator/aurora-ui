@@ -1,0 +1,5 @@
+node_modules/
+.aurora-data/
+*.tmp
+.DS_Store
+**/.data/

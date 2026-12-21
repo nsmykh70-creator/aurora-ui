@@ -1,0 +1,14 @@
+/* Aurora UI 4.6 — multi-page projects, tokens, component library and interactions. */
+.a46-platform{display:grid;gap:12px;margin:12px 0;padding:14px;border:1px solid var(--a-border);border-radius:14px;background:var(--a-surface)}
+.a46-platform__row{display:flex;align-items:end;flex-wrap:wrap;gap:8px}.a46-platform label{display:grid;gap:5px;font-size:10px;font-weight:750;color:var(--a-text-muted)}
+.a46-platform input,.a46-platform select{min-width:110px;padding:8px 9px;border:1px solid var(--a-border);border-radius:8px;background:var(--a-bg);color:var(--a-text);font:inherit;font-size:11px}
+.a46-platform button{padding:8px 11px;border:1px solid var(--a-border);border-radius:8px;background:var(--a-bg);color:var(--a-text);font-size:10px;font-weight:750;cursor:pointer}
+.a46-platform button:hover{border-color:var(--a-primary);color:var(--a-primary)}
+.a46-platform__title{font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--a-text-muted)}
+.a46-token-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.a46-token-grid label{min-width:0}.a46-token-grid input{width:100%;min-width:0}
+.a46-page-tabs{display:flex;gap:5px;flex-wrap:wrap}.a46-page-tabs button[aria-current=page]{background:var(--a-primary);border-color:var(--a-primary);color:#fff}
+.a46-status{font-size:10px;color:var(--a-text-muted)}
+.a46-interaction{display:grid;gap:7px;padding:10px;margin-top:10px;border:1px solid var(--a-border);border-radius:9px}.a46-interaction>b{font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.a46-interaction label{display:grid;gap:4px;font-size:10px;color:var(--a-text-muted)}.a46-interaction input,.a46-interaction select{width:100%;padding:7px;border:1px solid var(--a-border);border-radius:7px;background:var(--a-bg);color:var(--a-text)}
+@media(max-width:900px){.a46-token-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.a46-platform__row>*{flex:1}.a46-token-grid{grid-template-columns:1fr 1fr}}

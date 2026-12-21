@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f8fc">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Aurora UI — CSS-фреймворк интерфейсов: кнопки, карточки, формы, таблицы, оверлеи и утилиты в едином стиле. Светлая и тёмная темы, без зависимостей.">
+<title>Aurora UI — CSS-фреймворк интерфейсов</title>
+<script>(function(){try{var t=localStorage.getItem('aurora-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="stylesheet" href="aurora-ui.css">
+<link rel="stylesheet" href="demo.css">
+
+</head>
+<body id="top">
+
+<!-- Спрайт иконок (Lucide-совместимые контурные SVG) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-xc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-user-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-watch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 10v2l1 1"/><path d="m16.13 7.66-.56-4.16a2 2 0 0 0-2-1.5h-3.2a2 2 0 0 0-2 1.5l-.54 4.16"/><path d="m7.87 16.34.56 4.16a2 2 0 0 0 2 1.5h3.2a2 2 0 0 0 2-1.5l.54-4.16"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><path d="M6 10h.01"/><path d="M10 10h.01"/><path d="M14 10h.01"/><path d="M18 10h.01"/><path d="M8 14h8"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+</svg>
+
+<header class="a-navbar">
+  <div class="a-navbar__inner">
+    <a href="#top" class="a-navbar__brand"><span class="a-navbar__logo">A</span> Aurora&nbsp;UI</a>
+    <span class="a-badge">v5.0</span>
+    <div class="a-navbar__actions">
+      <nav class="a42-nav" aria-label="Главная навигация"><a href="docs.html">Документация</a><a href="#component-library">Компоненты</a><a href="#builder">Редактор</a><a href="#examples">Примеры</a></nav><a class="a-btn a-btn--outline a-btn--sm" href="docs.html">Документация</a>
+      <button class="a-btn a-btn--outline a-btn--sm" data-a-toast="info" data-a-toast-title="Aurora UI" data-a-toast-text="Подключите aurora-ui.css к своему проекту — и все компоненты готовы.">
+        <svg class="a-icon a-icon--sm"><use href="#i-copy"/></svg> CSS-файл
+      </button>
+      <button class="a-btn a-btn--ghost a-btn--icon a-btn--sm" data-a-theme-toggle aria-label="Переключить тему">
+        <svg class="a-icon ic-sun"><use href="#i-sun"/></svg>
+        <svg class="a-icon ic-moon"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="a-shell">
+  <aside class="a-sidebar" aria-label="Навигация по разделам">
+    <div class="a-side-title">Конструктор</div><a class="a-side-link" href="#builder">Визуальный редактор</a><div class="a-side-title">Элементы</div>
+    <a class="a-side-link" href="#buttons">Кнопки</a>
+    <a class="a-side-link" href="#badges">Бейджи и чипы</a>
+    <a class="a-side-link" href="#alerts">Уведомления</a>
+    <a class="a-side-link" href="#cards">Карточки</a>
+    <a class="a-side-link" href="#products">Товары</a>
+    <a class="a-side-link" href="#hotels">Отели</a>
+    <a class="a-side-link" href="#forms">Формы</a>
+    <a class="a-side-link" href="#tables">Таблицы</a>
+    <a class="a-side-link" href="#progress">Индикаторы</a>
+    <a class="a-side-link" href="#avatars">Аватары</a>
+    <a class="a-side-link" href="#media">Изображения</a>
+    <a class="a-side-link" href="#team">Команда</a>
+    <div class="a-side-title">Паттерны</div>
+    <a class="a-side-link" href="#tabs">Вкладки</a>
+    <a class="a-side-link" href="#accordion">Аккордеон</a>
+    <a class="a-side-link" href="#pricing">Тарифы и баннеры</a>
+    <a class="a-side-link" href="#reviews">Отзывы</a>
+    <a class="a-side-link" href="#ratings">Оценки</a>
+    <a class="a-side-link" href="#steps">Шаги и таймлайн</a>
+    <a class="a-side-link" href="#chat">Чат</a>
+    <a class="a-side-link" href="#charts">Графики и загрузка</a>
+    <a class="a-side-link" href="#animations">Анимации</a>
+    <a class="a-side-link" href="#effects">Эффекты</a>
+    <a class="a-side-link" href="#modal">Модальные окна</a>
+    <a class="a-side-link" href="#dropdown">Выпадающие меню</a>
+    <a class="a-side-link" href="#tooltip">Подсказки</a>
+    <a class="a-side-link" href="#toasts">Тосты</a>
+    <a class="a-side-link" href="#navdemo">Навигация</a>
+    <div class="a-side-title">Основы</div>
+    <a class="a-side-link" href="#palette">Палитра</a>
+    <a class="a-side-link" href="#utilities">Утилиты</a>
+    <a class="a-side-link" href="#typography">Типографика</a>
+  </aside>
+
+  <main class="a-main">
+
+    <section class="a42-hero" aria-labelledby="a42-title">
+      <div class="a42-hero-copy">
+        <div class="a42-kicker"><span class="a42-pulse"></span> AURORA UI 5.0 <span class="a42-kicker-sep">/</span> DESIGN SYSTEM EVOLVED</div>
+        <h1 id="a42-title">Создавайте интерфейсы<br><span>быстрее. Красивее.</span></h1>
+        <p>Современный CSS-фреймворк и визуальная среда для сборки интерфейсов. Компоненты, темы и чистый экспорт — в одном инструменте.</p>
+        <div class="a42-hero-actions"><a class="a-btn a-btn--primary a-btn--lg" href="#builder">Открыть редактор <svg class="a-icon a-icon--sm"><use href="#i-arrow"/></svg></a><a class="a-btn a-btn--outline a-btn--lg" href="#component-library">Изучить компоненты</a></div>
+        <div class="a42-proof"><span><b>30+</b> групп компонентов</span><i></i><span><b>0</b> runtime-зависимостей</span><i></i><span><b>2</b> цветовые темы</span></div>
+      </div>
+      <div class="a42-hero-visual" aria-label="Превью интерфейса Aurora UI">
+        <div class="a42-orbit a42-orbit-one"></div><div class="a42-orbit a42-orbit-two"></div>
+        <div class="a42-preview-window"><div class="a42-window-top"><span class="a42-window-dots"><i></i><i></i><i></i></span><span>aurora.studio / overview</span><span class="a42-window-status">● Live</span></div>
+          <div class="a42-window-body"><aside class="a42-mini-sidebar"><div class="a42-mini-brand"><b>A</b> Aurora</div><span class="is-current">▦ Overview</span><span>◫ Projects</span><span>◉ Analytics</span><span>⚙ Settings</span><div class="a42-mini-side-bottom">PRO WORKSPACE</div></aside>
+            <div class="a42-mini-content"><div class="a42-mini-head"><div><small>MONDAY, DECEMBER 19</small><h3>Добро пожаловать!</h3></div><div class="a42-mini-avatar">AM</div></div>
+              <div class="a42-mini-stats"><div><small>Активные проекты</small><b>24 <em>↗ 12%</em></b><span class="a42-sparkline"></span></div><div><small>Команда</small><b>48 <em>↗ 8%</em></b><span class="a42-sparkline alt"></span></div></div>
+              <div class="a42-mini-chart"><div><b>Активность</b><small>Последние 7 дней</small></div><svg viewBox="0 0 360 92" role="img" aria-label="Демонстрационный график активности"><defs><linearGradient id="a42-chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5487ff" stop-opacity=".28"/><stop offset="1" stop-color="#5487ff" stop-opacity="0"/></linearGradient></defs><path d="M0 72 C28 64 32 68 56 52 S90 60 112 42 S148 50 170 34 S206 48 228 24 S265 40 286 18 S326 28 360 4 V92 H0Z" fill="url(#a42-chart-fill)"/><path d="M0 72 C28 64 32 68 56 52 S90 60 112 42 S148 50 170 34 S206 48 228 24 S265 40 286 18 S326 28 360 4" fill="none" stroke="#3977f6" stroke-width="3" stroke-linecap="round"/></svg><div class="a42-chart-labels"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="a42-float-card a42-float-progress"><div class="a42-ring"><b>78%</b></div><div><b>Ваш прогресс</b><small>Отличный результат!</small></div></div>
+        <div class="a42-float-card a42-float-theme"><small>ТЕМА</small><b>◐ Светлая / Тёмная</b><span>Настройка в один клик</span></div>
+      </div>
+    </section>
+    <section class="a42-feature-strip" aria-label="Преимущества Aurora UI"><div><span>✦</span><b>Богатая система</b><small>Компоненты и паттерны</small></div><div><span>◈</span><b>Гибкая настройка</b><small>Токены и темы</small></div><div><span>▤</span><b>Адаптивность</b><small>От мобильного до desktop</small></div><div><span>ϟ</span><b>Лёгкая интеграция</b><small>Чистый CSS и JS</small></div></section>
+    <section class="a42-component-intro" id="component-library"><div><span class="a-eyebrow">ONE SYSTEM · MANY POSSIBILITIES</span><h2>Всё необходимое.<br><span>В одном фреймворке.</span></h2><p>От простых кнопок до сложных интерфейсных сценариев — единый визуальный язык и предсказуемые API.</p><a class="a42-text-link" href="#buttons">Смотреть библиотеку компонентов →</a></div><div class="a42-component-tiles"><a href="#buttons"><b>↗</b><span>Кнопки</span></a><a href="#cards"><b>▣</b><span>Карточки</span></a><a href="#forms"><b>▤</b><span>Формы</span></a><a href="#tables"><b>▦</b><span>Таблицы</span></a><a href="#charts"><b>▥</b><span>Графики</span></a><a href="#modal"><b>▢</b><span>Модальные окна</span></a><a href="#toasts"><b>♧</b><span>Уведомления</span></a><a href="#tabs"><b>⌘</b><span>Вкладки</span></a><a href="#progress"><b>◌</b><span>Прогресс</span></a><a href="#animations"><b>✧</b><span>Анимации</span></a><a href="#accordion"><b>⌄</b><span>Аккордеоны</span></a><a href="#utilities"><b>⌗</b><span>Утилиты</span></a></div></section>
+    <section class="a42-builder a-section" id="builder">
+      <div class="a-section__head"><span class="a-eyebrow">02 · VISUAL BUILDER</span><h2>Соберите свой интерфейс</h2><p>Добавляйте блоки, меняйте тему и радиусы, переставляйте элементы перетаскиванием и экспортируйте готовую разметку.</p></div>
+      <div class="a43-project-bar" data-a43-project-bar>
+        <div class="a43-template-picker"><label for="a43-template">Шаблон страницы</label><select id="a43-template" data-a43-template><option value="dashboard">Dashboard</option><option value="crm">CRM</option><option value="commerce">E-commerce</option><option value="booking">Booking</option><option value="saas">SaaS Landing</option></select><button type="button" class="a-btn a-btn--primary a-btn--sm" data-a43-apply-template>Применить шаблон</button></div>
+        <div class="a46-platform" data-a46-platform>
+        <div class="a46-platform__title">Проект · страницы · дизайн-система</div>
+        <div class="a46-platform__row"><label>Текущая страница<select data-a46-page-select aria-label="Текущая страница"></select></label><label>Название страницы<input data-a46-page-name maxlength="48" placeholder="Новая страница"></label><button type="button" data-a46-page-add>＋ Страница</button><button type="button" data-a46-page-rename>Переименовать</button><button type="button" data-a46-page-delete>Удалить</button></div>
+        <div class="a46-page-tabs" data-a46-page-tabs aria-label="Страницы проекта"></div>
+        <div class="a46-platform__title">Глобальные дизайн-токены</div>
+        <div class="a46-token-grid"><label>Основной цвет<input type="color" value="#356df3" data-a46-token="primary"></label><label>Акцент<input type="color" value="#f28b35" data-a46-token="accent"></label><label>Текст<input type="color" value="#17233b" data-a46-token="text"></label><label>Поверхность<input type="color" value="#ffffff" data-a46-token="surface"></label><label>Радиус, px<input type="number" min="0" max="40" value="16" data-a46-token="radius"></label><label>Шрифт<input type="text" value="Inter, system-ui, sans-serif" data-a46-token="font" maxlength="100"></label></div>
+        <div class="a46-platform__title">Связанные глобальные компоненты</div><div class="a46-platform__row"><label>Название<input data-a46-global-name maxlength="40" placeholder="Например: CTA карточка"></label><button type="button" data-a46-global-save>Сохранить как мастер</button><select data-a46-global-select aria-label="Сохранённые глобальные компоненты"><option value="">Нет сохранённых компонентов</option></select><button type="button" data-a46-global-insert>Вставить копию</button><button type="button" data-a47-global-linked>Вставить связанную</button><button type="button" data-a47-global-update>Обновить мастер из выбранного</button></div><div class="a46-platform__title">Источник данных проекта · JSON</div><div class="a47-data-editor"><textarea data-a47-data rows="3" spellcheck="false" aria-label="JSON источник данных проекта">{}</textarea><button type="button" data-a47-data-apply>Применить данные</button><small>Используйте {{ключ}} в тексте или заголовке компонента. Значения подставляются при экспорте сайта.</small></div>
+        <div class="a48-platform-title">REST API и предпросмотр данных</div><div class="a48-api-editor"><label>HTTPS endpoint<input type="url" data-a48-api-url placeholder="https://api.example.com/items"></label><label>Метод<select data-a48-api-method><option>GET</option><option>POST</option></select></label><label>Имя набора данных<input data-a48-api-key value="apiData" maxlength="40"></label><label class="a48-api-body">Тело POST · JSON<textarea data-a48-api-body rows="2">{}</textarea></label><div class="a48-api-actions"><button type="button" data-a48-api-test>Получить данные</button><button type="button" data-a48-preview aria-pressed="false">Предпросмотр данных: выкл.</button></div><small>Только HTTPS, без передачи учётных данных. Запрос выполняется из браузера и зависит от CORS-настроек API.</small></div><div class="a48-schema-editor"><b>Схема выбранного интерактивного компонента</b><textarea data-a48-schema rows="5" spellcheck="false" aria-label="JSON схема компонента">{}</textarea><button type="button" data-a48-schema-apply>Применить схему</button><small>Поддерживаются form, repeat, table, tabs и modal. Для динамического списка укажите путь к массиву, например <code>apiData.items</code>. Для сохранения формы в локальную коллекцию добавьте <code>"collection":"leads"</code> в её схему.</small></div>
+        <div class="a49-data-manager"><div class="a48-platform-title">Коллекции данных · CRUD</div><div class="a49-data-grid"><label>Имя коллекции<input data-a49-collection value="records" maxlength="40" pattern="[A-Za-z0-9_-]+"></label><label>Записи · JSON-массив<textarea data-a49-records rows="4" spellcheck="false">[]</textarea></label></div><div class="a49-data-actions"><button type="button" data-a49-data-load>Загрузить коллекцию</button><button type="button" data-a49-data-save>Сохранить записи</button><button type="button" data-a49-data-delete>Удалить коллекцию</button></div><small>Коллекции хранятся локально в браузере. Для серверной базы данных подключите защищённый API. Доступ через Aurora.builder.data: all, find, create, update, remove.</small></div>
+        <section class="a50-backend" data-a50-backend aria-label="Backend и безопасность">
+          <div class="a48-platform-title">Aurora Backend · 5.3</div>
+          <div class="a50-backend-grid">
+            <label>API base URL<input type="text" data-a50-base value="/api" maxlength="200" spellcheck="false"></label>
+            <div class="a50-backend-actions"><button type="button" data-a50-configure>Применить URL</button><button type="button" data-a50-health>Проверить сервер</button><button type="button" data-a50-me>Проверить сессию</button></div>
+          </div>
+          <div class="a50-session"><span>Текущая сессия</span><b data-a50-user>Не проверена</b></div>
+          <label class="a50-rules-label">RBAC · правила предпросмотра (JSON)<textarea data-a50-rules rows="5" spellcheck="false">{"admin":{"*":["read","create","update","delete"]},"manager":{"*": ["read","create","update"]},"user":{"profiles":["read"],"catalog":["read"]}}</textarea></label>
+          <button type="button" data-a50-rules-apply>Применить правила предпросмотра</button>
+          <small>Правила в браузере управляют только видимостью интерфейса. Серверные разрешения задаются через AURORA_ROLE_RULES и проверяются на каждом запросе. Пароли хешируются scrypt; SQL-режим сохраняет пользователей и сессии. Для PostgreSQL/MySQL настройте драйвер и миграции через переменные окружения. По умолчанию API работает same-origin.</small>
+          <div class="a50-status" data-a50-status role="status" aria-live="polite">Backend не проверен.</div>
+          <section class="a53-model-studio" data-a53-model-studio aria-label="Редактор моделей данных">
+            <div class="a48-platform-title">Model Studio · структура SQL</div>
+            <div class="a53-model-toolbar"><label>Существующая модель<select data-a53-model-select><option value="">Новая модель</option></select></label><button type="button" data-a53-model-load>Загрузить</button></div>
+            <label>Имя модели<input data-a53-model-name maxlength="40" placeholder="Например: articles"></label>
+            <div class="a53-fields-head"><b>Поля</b><button type="button" data-a53-field-add>＋ Добавить поле</button></div>
+            <div class="a53-fields" data-a53-fields></div>
+            <label>Связи · JSON<textarea data-a53-relations rows="3" spellcheck="false">[]</textarea></label>
+            <div class="a53-model-actions"><button type="button" data-a53-model-list>Обновить список</button><button type="button" data-a53-model-save>Сохранить модель</button><button type="button" data-a53-model-delete>Удалить модель</button></div>
+            <small>Для belongsTo укажите relation name, model и type. Целевая модель должна существовать. Изменения SQL-схемы только добавочные; удаление колонок выполняйте отдельной контролируемой миграцией.</small>
+            <div class="a53-model-status" data-a53-model-status role="status" aria-live="polite">Требуется вход администратора и подключённая SQL-база.</div>
+          </section>
+        </section>
+        <div class="a49-workflow-note"><b>Сценарии приложения</b><p>Выберите кнопку на холсте и настройте действие в инспекторе. Доступны переходы, уведомления, состояние приложения, модальные окна и вызовы HTTPS API.</p></div><div class="a46-status" data-a46-status>Многостраничный проект готов</div>
+      </div>
+      <div class="a43-project-actions"><button type="button" class="a-btn a-btn--outline a-btn--sm" data-a43-save>Сохранить проект</button><button type="button" class="a-btn a-btn--outline a-btn--sm" data-a43-load>Загрузить JSON</button><input type="file" accept="application/json,.json" hidden data-a43-file><span data-a43-status role="status" aria-live="polite">Проект в браузере</span></div>
+      </div>
+      <div class="a42-builder-shell" data-a42-builder>
+        <aside class="a42-builder-tools"><div class="a42-tool-head"><b>Компоненты</b><small>НАЖМИТЕ ИЛИ ПЕРЕТАЩИТЕ</small></div>
+          <button type="button" class="a42-add-component" draggable="true" data-a42-add="heading"><span>H</span><b>Заголовок</b><small>Текстовый блок</small></button>
+          <button type="button" class="a42-add-component" draggable="true" data-a42-add="text"><span>¶</span><b>Описание</b><small>Параграф текста</small></button>
+          <button type="button" class="a42-add-component" draggable="true" data-a42-add="button"><span>↗</span><b>Кнопка</b><small>Действие / ссылка</small></button>
+          <button type="button" class="a42-add-component" draggable="true" data-a42-add="card"><span>▣</span><b>Карточка</b><small>Контентный блок</small></button>
+          <button type="button" class="a42-add-component" draggable="true" data-a42-add="stats"><span>▥</span><b>Метрики</b><small>Статистические данные</small></button>
+          <div class="a44-tool-divider">СТРУКТУРА СТРАНИЦЫ</div>
+          <button type="button" class="a42-add-component" data-a44-add-layout="section"><span>▱</span><b>Секция</b><small>Новый раздел страницы</small></button>
+          <button type="button" class="a42-add-component" data-a44-add-layout="container"><span>▣</span><b>Контейнер</b><small>Область содержимого</small></button>
+          <button type="button" class="a42-add-component" data-a44-add-layout="columns"><span>▥</span><b>Колонки</b><small>Две колонки с контейнерами</small></button>
+          <button type="button" class="a42-add-component" data-a44-add-layout="grid"><span>▦</span><b>Сетка</b><small>Адаптивная сетка карточек</small></button>
+          <button type="button" class="a42-add-component" data-a48-add="form"><span>▤</span><b>Форма</b><small>Поля и валидация</small></button>
+          <button type="button" class="a42-add-component" data-a48-add="repeat"><span>☷</span><b>Список данных</b><small>Повторяющиеся записи</small></button>
+          <button type="button" class="a42-add-component" data-a48-add="table"><span>▦</span><b>Таблица данных</b><small>Столбцы из JSON/API</small></button>
+          <button type="button" class="a42-add-component" data-a48-add="tabs"><span>▥</span><b>Вкладки</b><small>Переключаемые панели</small></button>
+          <button type="button" class="a42-add-component" data-a48-add="modal"><span>▢</span><b>Модальное окно</b><small>Диалог с управлением</small></button>
+          <div class="a44-library" data-a44-library><div class="a44-tool-divider">БИБЛИОТЕКА СЕКЦИЙ</div><button type="button" data-a44-section="hero">Hero-блок</button><button type="button" data-a44-section="features">Преимущества</button><button type="button" data-a44-section="stats">Метрики и карточка</button></div>
+          <div class="a42-tool-tip">Перетаскивайте элементы друг в друга, чтобы формировать вложенную структуру.</div>
+        </aside>
+        <div class="a42-builder-workspace"><div class="a42-workspace-bar"><div><span class="a42-live-dot"></span><b>Рабочая область</b><small>Desktop · 1280 px</small></div><div class="a42-workspace-actions"><div class="a43-viewport" role="group" aria-label="Размер предпросмотра"><button type="button" data-a43-viewport="desktop" aria-pressed="true">Desktop</button><button type="button" data-a43-viewport="tablet" aria-pressed="false">Tablet</button><button type="button" data-a43-viewport="mobile" aria-pressed="false">Mobile</button></div><button type="button" data-a44-undo disabled aria-label="Отменить">↶</button><button type="button" data-a44-redo disabled aria-label="Повторить">↷</button><button type="button" data-a42-reset>Сбросить</button><button type="button" class="a42-export-main" data-a42-export-html>Экспорт HTML/CSS ↓</button><button type="button" class="a42-export-main" data-a44-export-project>Экспорт JSON</button><button type="button" class="a42-export-main" data-a45-export-bundle>Скачать проект ZIP</button></div></div>
+          <div class="a42-canvas" data-a42-canvas aria-label="Рабочая область, сюда можно добавлять компоненты"><div class="a42-canvas-empty" data-a42-empty><span>✦</span><b>Начните с первого компонента</b><small>Выберите элемент слева или перетащите его сюда.</small></div></div>
+        </div>
+        <aside class="a42-builder-inspector"><div class="a42-tool-head"><b>Настройки темы</b><small>DESIGN TOKENS</small></div><label class="a42-setting-label" for="a42-primary">Основной цвет</label><div class="a42-color-control"><input id="a42-primary" type="color" value="#356df3" data-a42-color><code>#356DF3</code></div><label class="a42-setting-label" for="a42-radius">Скругление</label><div class="a42-range-row"><input id="a42-radius" type="range" min="4" max="28" value="16" data-a42-radius><output data-a42-radius-value>16 px</output></div><label class="a42-setting-label" for="a42-surface">Поверхность</label><select id="a42-surface" data-a42-surface><option value="light">Светлая</option><option value="soft">Мягкая</option><option value="dark">Тёмная</option></select><div class="a42-inspector-divider"></div><div class="a44-inspector" data-a44-inspector><b>Структура страницы</b><p>Выберите элемент на холсте, чтобы изменить его параметры.</p></div><div class="a46-interaction" data-a46-interaction><b>Поведение выбранной кнопки</b><label>Действие<select data-a46-action-type><option value="none">Нет действия</option><option value="url">Открыть URL</option><option value="toast">Показать уведомление</option><option value="scroll">Прокрутить к секции</option></select></label><label>Значение<input data-a46-action-value placeholder="URL, текст уведомления или ID секции"></label><button type="button" data-a46-action-save>Применить поведение</button><small>Настройка доступна для выбранного компонента «Кнопка».</small></div><div class="a42-inspector-divider"></div><button type="button" class="a42-export-json" data-a42-export-json>Экспорт конфигурации JSON</button><div class="a42-inspector-note">Настройки применяются к предпросмотру и сохраняются в экспортируемой конфигурации.</div></aside>
+      </div>
+    </section>
+    <section class="a42-example-cards" id="examples"><article><div class="a42-example-image"><img src="assets/creative-team.webp" alt="Команда за совместной работой" loading="lazy"></div><div><span class="a-eyebrow">RESPONSIVE BY DEFAULT</span><h3>Адаптивные интерфейсы</h3><p>Сетка и компоненты подстраиваются под размер экрана без дополнительной инфраструктуры.</p></div></article><article><div class="a42-example-image"><img src="assets/beauty-still-life.webp" alt="Минималистичная рабочая зона" loading="lazy"></div><div><span class="a-eyebrow">DESIGN TOKENS</span><h3>Единая визуальная система</h3><p>Цвета, типографика, отступы и состояния собраны в согласованный набор токенов.</p></div></article><article><div class="a42-example-image"><img src="assets/coastal-suite.webp" alt="Светлый интерьер с видом на море" loading="lazy"></div><div><span class="a-eyebrow">READY TO BUILD</span><h3>От прототипа к продукту</h3><p>Используйте готовые компоненты в интерфейсах SaaS, CRM, бронирования и e-commerce.</p></div></article></section>
+    <section class="a-hero a42-legacy-intro">
+      <div class="a-hero__badge-row">
+        <span class="a-badge a-badge--grad">Aurora UI v5.3</span>
+        <span class="a-badge a-badge--neutral">Pure CSS · без сборки</span>
+        <span class="a-badge a-badge--outline a-badge--success">MIT — свободное использование</span>
+      </div>
+      <h1 class="a-hero__title">Фреймворк интерфейсов<br><span class="grad-text">в едином стиле</span></h1>
+      <p class="a-hero__text">Aurora UI — компактная дизайн-система на чистом CSS: кнопки, карточки, формы, таблицы, оверлеи и утилиты в духе Tailwind. Один файл, ноль зависимостей, светлая и тёмная темы из коробки.</p>
+      <div class="a-hero__actions">
+        <a class="a-btn a-btn--primary a-btn--lg" href="#buttons"><svg class="a-icon a-icon--sm"><use href="#i-zap"/></svg> Смотреть компоненты</a>
+        <button class="a-btn a-btn--outline a-btn--lg" data-a-theme-toggle>
+          <svg class="a-icon a-icon--sm ic-moon"><use href="#i-moon"/></svg>
+          <svg class="a-icon a-icon--sm ic-sun"><use href="#i-sun"/></svg>
+          Тёмная тема
+        </button>
+        <a class="a-btn a-btn--ghost a-btn--lg" href="#utilities">Утилиты</a>
+      </div>
+      <div class="a-hero__stats">
+        <div><div class="a-hero__num">30</div><div class="a-hero__cap">групп элементов</div></div>
+        <div><div class="a-hero__num">30+</div><div class="a-hero__cap">групп компонентов</div></div>
+        <div><div class="a-hero__num">~97 КБ</div><div class="a-hero__cap">вес CSS-файла</div></div>
+        <div><div class="a-hero__num">2</div><div class="a-hero__cap">темы: светлая и тёмная</div></div>
+        <div><div class="a-hero__num">0</div><div class="a-hero__cap">зависимостей и сборки</div></div>
+      </div>
+    </section>
+
+    <!-- 01 Кнопки -->
+    <section class="a-section" id="buttons">
+      <div class="a-section__head">
+        <span class="a-eyebrow">01 · Действия</span>
+        <h2>Кнопки</h2>
+        <p>Шесть вариантов, три размера, иконки, состояние загрузки и группы. Все кнопки — один компонент <code class="a-code">.a-btn</code> с модификаторами.</p>
+      </div>
+      <div class="a-demo">
+        <div class="a-demo__label">Варианты</div>
+        <div class="a-demo-row">
+          <button class="a-btn a-btn--primary">Основная</button>
+          <button class="a-btn a-btn--secondary">Вторичная</button>
+          <button class="a-btn a-btn--outline">Контурная</button>
+          <button class="a-btn a-btn--ghost">Прозрачная</button>
+          <button class="a-btn a-btn--danger">Опасная</button>
+          <button class="a-btn a-btn--success">Успех</button>
+          <a class="a-btn a-btn--outline" href="#forms">Ссылка-кнопка</a>
+        </div>
+        <div class="a-demo__label">Размеры</div>
+        <div class="a-demo-row">
+          <button class="a-btn a-btn--primary a-btn--sm">Маленькая</button>
+          <button class="a-btn a-btn--primary">Обычная</button>
+          <button class="a-btn a-btn--primary a-btn--lg"><svg class="a-icon a-icon--sm"><use href="#i-plus"/></svg> Большая</button>
+        </div>
+        <div class="a-demo__label">Иконки и состояния</div>
+        <div class="a-demo-row">
+          <button class="a-btn a-btn--primary"><svg class="a-icon a-icon--sm"><use href="#i-plus"/></svg> Создать</button>
+          <button class="a-btn a-btn--outline a-btn--icon" data-a-tooltip="В избранное" aria-label="В избранное"><svg class="a-icon a-icon--sm"><use href="#i-heart"/></svg></button>
+          <button class="a-btn a-btn--ghost a-btn--icon" aria-label="Настройки"><svg class="a-icon a-icon--sm"><use href="#i-sliders"/></svg></button>
+          <button class="a-btn a-btn--primary a-btn--loading">Загрузка…</button>
+          <button class="a-btn a-btn--outline" disabled>Недоступна</button>
+        </div>
+        <div class="a-demo__label">Группы</div>
+        <div class="a-demo-row">
+          <div class="a-btn-group">
+            <button class="a-btn a-btn--outline">День</button>
+            <button class="a-btn a-btn--outline is-active">Неделя</button>
+            <button class="a-btn a-btn--outline">Месяц</button>
+          </div>
+          <div class="a-btn-group a-btn-group--pill">
+            <button class="a-btn a-btn--ghost">Список</button>
+            <button class="a-btn a-btn--ghost is-active">Плитка</button>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-btn</b> · <b>.a-btn--primary</b> -secondary -outline -ghost -danger -success -light · <b>.a-btn--sm/-lg/-icon</b> · <b>.a-btn--loading</b> · <b>.a-btn-group</b> (-pill)</div>
+      </div>
+    </section>
+
+    <!-- 02 Бейджи и чипы -->
+    <section class="a-section" id="badges">
+      <div class="a-section__head">
+        <span class="a-eyebrow">02 · Статусы</span>
+        <h2>Бейджи и чипы</h2>
+        <p>Мягкие, налитые, контурные бейджи с точкой статуса и удаляемые чипы-теги. Одна и та же палитра, что и у остальных компонентов.</p>
+      </div>
+      <div class="a-demo">
+        <div class="a-demo__label">Мягкие</div>
+        <div class="a-demo-row">
+          <span class="a-badge">Основной</span>
+          <span class="a-badge a-badge--success">Успешно</span>
+          <span class="a-badge a-badge--warning">Внимание</span>
+          <span class="a-badge a-badge--danger">Ошибка</span>
+          <span class="a-badge a-badge--info">Инфо</span>
+          <span class="a-badge a-badge--blue">Фиолетовый</span>
+          <span class="a-badge a-badge--neutral">Нейтральный</span>
+        </div>
+        <div class="a-demo__label">Налитые и контурные</div>
+        <div class="a-demo-row">
+          <span class="a-badge a-badge--solid-primary">Primary</span>
+          <span class="a-badge a-badge--solid-success">Активен</span>
+          <span class="a-badge a-badge--solid-danger">Удалён</span>
+          <span class="a-badge a-badge--grad a-badge--lg">Новое</span>
+          <span class="a-badge a-badge--outline a-badge--success">Рассрочка</span>
+          <span class="a-badge a-badge--outline a-badge--danger">Просрочено</span>
+        </div>
+        <div class="a-demo__label">С точкой статуса</div>
+        <div class="a-demo-row">
+          <span class="a-badge a-badge--success a-badge--dot">В сети</span>
+          <span class="a-badge a-badge--warning a-badge--dot">На паузе</span>
+          <span class="a-badge a-badge--danger a-badge--dot">Недоступен</span>
+          <span class="a-badge a-badge--info a-badge--dot a-badge--lg">Синхронизация</span>
+        </div>
+        <div class="a-demo__label">Чипы</div>
+        <div class="a-demo-row">
+          <span class="a-chip">Дизайн <button class="a-chip__remove" aria-label="Убрать тег">✕</button></span>
+          <span class="a-chip">CSS <button class="a-chip__remove" aria-label="Убрать тег">✕</button></span>
+          <span class="a-chip a-chip--active">Анимации <button class="a-chip__remove" aria-label="Убрать тег">✕</button></span>
+          <span class="a-chip">Темизация <button class="a-chip__remove" aria-label="Убрать тег">✕</button></span>
+        </div>
+        <div class="a-hint"><b>.a-badge</b> · --success -warning -danger -info -blue -neutral · <b>--solid-*</b> · <b>--grad</b> · <b>--outline</b> · <b>--dot</b> · <b>--lg</b> · <b>.a-chip</b> (--active)</div>
+      </div>
+    </section>
+
+    <!-- 05 Товары -->
+    <section class="a-section" id="products">
+      <div class="a-section__head">
+        <span class="a-eyebrow">05 · Магазин</span>
+        <h2>Карточки товаров и корзина</h2>
+        <p>Готовый набор для интернет-магазина: карточка товара с бейджами и избранным, рейтинг-звёзды, счётчик количества и строки корзины. Кнопки живые — добавьте товар и попробуйте избранное.</p>
+      </div>
+
+      <div class="a-grid a-grid-auto a-mb-5">
+        <div class="a-product a-product--interactive">
+          <div class="a-product__media" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+            <img src="assets/beauty-still-life.webp" alt="Фотография товара в каталоге Aurora" loading="lazy" decoding="async">
+            <svg class="a-icon"><use href="#i-headphones"/></svg>
+            <div class="a-flag-row"><span class="a-badge a-badge--solid-danger">−28%</span><span class="a-badge a-badge--solid-warning">Хит</span></div>
+            <button class="a-fav is-active" aria-label="В избранное"><svg class="a-icon a-icon--sm"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="a-product__body">
+            <span class="a-product__cat">Уход</span>
+            <div class="a-product__name">Набор ухода Aurora Essentials</div>
+            <div class="a-product__rating">
+              <span class="a-stars a-stars--sm"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg></span>
+              4,8 · 214 отзывов
+            </div>
+            <div class="a-product__price-row">
+              <span class="a-product__price">12 990 ₽</span>
+              <span class="a-product__price-old">17 990 ₽</span>
+            </div>
+            <div class="a-product__actions">
+              <button class="a-btn a-btn--primary a-btn--sm" data-a-toast="success" data-a-toast-title="Добавлено в корзину" data-a-toast-text="Наушники Aurora Sound Pro — 12 990 ₽"><svg class="a-icon a-icon--sm"><use href="#i-bag"/></svg> В корзину</button>
+              <button class="a-btn a-btn--outline a-btn--icon a-btn--sm" data-a-tooltip="Сравнить" aria-label="Сравнить"><svg class="a-icon a-icon--sm"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="a-product a-product--interactive">
+          <div class="a-product__media" style="background: linear-gradient(135deg, #0ea5e9, #1e40af);">
+            
+            <svg class="a-icon"><use href="#i-watch"/></svg>
+            <div class="a-flag-row"><span class="a-badge a-badge--grad">Новинка</span></div>
+            <button class="a-fav" aria-label="В избранное"><svg class="a-icon a-icon--sm"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="a-product__body">
+            <span class="a-product__cat">Гаджеты</span>
+            <div class="a-product__name">Смарт-часы Aurora Watch S2</div>
+            <div class="a-product__rating">
+              <span class="a-stars a-stars--sm"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon is-off"><use href="#i-star"/></svg></span>
+              4,6 · 89 отзывов
+            </div>
+            <div class="a-product__price-row">
+              <span class="a-product__price">24 500 ₽</span>
+            </div>
+            <div class="a-product__actions">
+              <button class="a-btn a-btn--primary a-btn--sm" data-a-toast="success" data-a-toast-title="Добавлено в корзину" data-a-toast-text="Смарт-часы Aurora Watch S2 — 24 500 ₽"><svg class="a-icon a-icon--sm"><use href="#i-bag"/></svg> В корзину</button>
+              <button class="a-btn a-btn--outline a-btn--icon a-btn--sm" data-a-tooltip="Сравнить" aria-label="Сравнить"><svg class="a-icon a-icon--sm"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="a-product a-product--interactive">
+          <div class="a-product__media" style="background: linear-gradient(135deg, #14b8a6, #1d4ed8);">
+            
+            <svg class="a-icon"><use href="#i-keyboard"/></svg>
+            <div class="a-flag-row"><span class="a-badge a-badge--solid-danger">−18%</span></div>
+            <button class="a-fav" aria-label="В избранное"><svg class="a-icon a-icon--sm"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="a-product__body">
+            <span class="a-product__cat">Аксессуары</span>
+            <div class="a-product__name">Клавиатура механическая Type-75</div>
+            <div class="a-product__rating">
+              <span class="a-stars a-stars--sm"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg></span>
+              4,9 · 156 отзывов
+            </div>
+            <div class="a-product__price-row">
+              <span class="a-product__price">8 900 ₽</span>
+              <span class="a-product__price-old">10 900 ₽</span>
+            </div>
+            <div class="a-product__actions">
+              <button class="a-btn a-btn--primary a-btn--sm" data-a-toast="success" data-a-toast-title="Добавлено в корзину" data-a-toast-text="Клавиатура Type-75 — 8 900 ₽"><svg class="a-icon a-icon--sm"><use href="#i-bag"/></svg> В корзину</button>
+              <button class="a-btn a-btn--outline a-btn--icon a-btn--sm" data-a-tooltip="Сравнить" aria-label="Сравнить"><svg class="a-icon a-icon--sm"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="a-product a-product--interactive">
+          <div class="a-product__media" style="background: linear-gradient(135deg, #60a5fa, #1e3a8a);">
+            
+            <svg class="a-icon"><use href="#i-speaker"/></svg>
+            <button class="a-fav" aria-label="В избранное"><svg class="a-icon a-icon--sm"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="a-product__body">
+            <span class="a-product__cat">Аудио</span>
+            <div class="a-product__name">Портативная колонка Echo Go</div>
+            <div class="a-product__rating">
+              <span class="a-stars a-stars--sm"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon is-off"><use href="#i-star"/></svg></span>
+              4,7 · 302 отзыва
+            </div>
+            <div class="a-product__price-row">
+              <span class="a-product__price">4 350 ₽</span>
+              <span class="a-product__price-old">5 120 ₽</span>
+            </div>
+            <div class="a-product__actions">
+              <button class="a-btn a-btn--primary a-btn--sm" data-a-toast="success" data-a-toast-title="Добавлено в корзину" data-a-toast-text="Колонка Echo Go — 4 350 ₽"><svg class="a-icon a-icon--sm"><use href="#i-bag"/></svg> В корзину</button>
+              <button class="a-btn a-btn--outline a-btn--icon a-btn--sm" data-a-tooltip="Сравнить" aria-label="Сравнить"><svg class="a-icon a-icon--sm"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-demo">
+        <div class="a-demo__label">Корзина</div>
+        <div class="a-demo-col a-gap-3">
+          <div class="a-cart-item">
+            <div class="a-cart-item__img" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);"><svg class="a-icon"><use href="#i-headphones"/></svg></div>
+            <div class="a-min-w-0">
+              <div class="a-cart-item__name a-truncate">Наушники Aurora Sound Pro</div>
+              <div class="a-cart-item__meta">Чёрные · гарантия 12 мес.</div>
+            </div>
+            <div class="a-qty a-qty--sm">
+              <button class="a-qty__btn" data-qty-minus aria-label="Меньше"><svg class="a-icon a-icon--sm"><use href="#i-minus"/></svg></button>
+              <span class="a-qty__val">1</span>
+              <button class="a-qty__btn" aria-label="Больше"><svg class="a-icon a-icon--sm"><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="a-cart-item__price">12 990 ₽</div>
+            <button class="a-btn a-btn--ghost a-btn--icon a-btn--sm" data-a-tooltip="Удалить" aria-label="Удалить"><svg class="a-icon a-icon--sm"><use href="#i-trash"/></svg></button>
+          </div>
+          <div class="a-cart-item">
+            <div class="a-cart-item__img" style="background: linear-gradient(135deg, #14b8a6, #1d4ed8);"><svg class="a-icon"><use href="#i-keyboard"/></svg></div>
+            <div class="a-min-w-0">
+              <div class="a-cart-item__name a-truncate">Клавиатура Type-75</div>
+              <div class="a-cart-item__meta">Линейные свитчи · белая</div>
+            </div>
+            <div class="a-qty a-qty--sm">
+              <button class="a-qty__btn" data-qty-minus aria-label="Меньше"><svg class="a-icon a-icon--sm"><use href="#i-minus"/></svg></button>
+              <span class="a-qty__val">2</span>
+              <button class="a-qty__btn" aria-label="Больше"><svg class="a-icon a-icon--sm"><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="a-cart-item__price">17 800 ₽</div>
+            <button class="a-btn a-btn--ghost a-btn--icon a-btn--sm" data-a-tooltip="Удалить" aria-label="Удалить"><svg class="a-icon a-icon--sm"><use href="#i-trash"/></svg></button>
+          </div>
+          <div class="a-card a-card--flat a-border a-p-4 a-flex a-items-center a-justify-between a-gap-4 a-flex-wrap">
+            <div class="a-demo-row a-gap-2">
+              <input class="a-input a-input--sm" type="text" placeholder="Промокод AURORA10" style="width: 200px;">
+              <button class="a-btn a-btn--outline a-btn--sm">Применить</button>
+            </div>
+            <div class="a-demo-row a-gap-6">
+              <div>
+                <div class="a-text-xs a-text-muted">Итого</div>
+                <div class="a-text-xl a-font-bold a-tabular">30 790 ₽</div>
+              </div>
+              <button class="a-btn a-btn--primary" data-a-toast="success" data-a-toast-title="Заказ оформлен" data-a-toast-text="Курьер свяжется с вами за 15 минут.">Оформить заказ</button>
+            </div>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-product</b> __media __flags __fav __cat __name __rating __price(-old) __actions · <b>.a-cart-item</b> __img __name __meta __price · <b>.a-qty</b> __btn __val (-sm) · <b>.a-fav</b> (.is-active) · <b>.a-stars</b> (--sm -lg) + .is-off</div>
+      </div>
+    </section>
+
+    <!-- 06 Отели -->
+    <section class="a-section" id="hotels">
+      <div class="a-section__head">
+        <span class="a-eyebrow">06 · Путешествия</span>
+        <h2>Карточки отелей</h2>
+        <p>Шаблон для сервисов бронирования: фото, звёзды, рейтинг на основе отзывов, удобства и цена за ночь. Вертикальный вариант для каталога и горизонтальный для результатов поиска.</p>
+      </div>
+
+      <div class="a-grid a-grid-auto a-mb-5">
+        <div class="a-hotel a-hotel--interactive">
+          <div class="a-hotel__media" style="background: linear-gradient(135deg, #1d4ed8, #3b82f6);">
+            <img src="assets/coastal-suite.webp" alt="Светлый номер с видом на море" loading="lazy" decoding="async">
+            <svg class="a-icon"><use href="#i-bed"/></svg>
+            <div class="a-flag-row"><span class="a-badge a-badge--grad">Выбор гостей</span></div>
+            <button class="a-fav is-active" aria-label="В избранное"><svg class="a-icon a-icon--sm"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="a-hotel__body">
+            <div class="a-demo-row a-justify-between a-gap-3">
+              <div class="a-hotel__name">Aurora Bay 5★</div>
+              <span class="a-hotel__rating"><svg class="a-icon"><use href="#i-star"/></svg>9,8</span>
+            </div>
+            <div class="a-hotel__loc"><svg class="a-icon"><use href="#i-pin"/></svg> Санкт-Петербург, наб. реки Мойки</div>
+            <div class="a-hotel__stars">
+              <span class="a-stars a-stars--sm"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg></span>
+              <span class="a-hotel__reviews">352 отзыва</span>
+            </div>
+            <div class="a-amenities">
+              <span class="a-amenity"><svg class="a-icon"><use href="#i-wifi"/></svg> Wi-Fi</span>
+              <span class="a-amenity"><svg class="a-icon"><use href="#i-utensils"/></svg> Завтрак</span>
+              <span class="a-amenity"><svg class="a-icon"><use href="#i-waves"/></svg> Бассейн</span>
+            </div>
+            <div class="a-hotel__foot">
+              <div>
+                <span class="a-hotel__price">12 400 ₽</span>
+                <span class="a-hotel__per">/ ночь</span>
+              </div>
+              <button class="a-btn a-btn--primary a-btn--sm" data-a-toast="success" data-a-toast-title="Забронировано" data-a-toast-text="Aurora Bay 5★ — заезд 24 декабря.">Забронировать</button>
+            </div>
+          </div>
+        </div>
+        <div class="a-hotel a-hotel--interactive">
+          <div class="a-hotel__media" style="background: linear-gradient(135deg, #0ea5e9, #1e40af);">
+            
+            <svg class="a-icon"><use href="#i-bed"/></svg>
+            <div class="a-flag-row"><span class="a-badge a-badge--solid-success">−20%</span></div>
+            <button class="a-fav" aria-label="В избранное"><svg class="a-icon a-icon--sm"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="a-hotel__body">
+            <div class="a-demo-row a-justify-between a-gap-3">
+              <div class="a-hotel__name">Гранд Отель Север</div>
+              <span class="a-hotel__rating"><svg class="a-icon"><use href="#i-star"/></svg>8,9</span>
+            </div>
+            <div class="a-hotel__loc"><svg class="a-icon"><use href="#i-pin"/></svg> Москва, центр, 300 м к Красной площади</div>
+            <div class="a-hotel__stars">
+              <span class="a-stars a-stars--sm"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon is-off"><use href="#i-star"/></svg></span>
+              <span class="a-hotel__reviews">1 108 отзывов</span>
+            </div>
+            <div class="a-amenities">
+              <span class="a-amenity"><svg class="a-icon"><use href="#i-wifi"/></svg> Wi-Fi</span>
+              <span class="a-amenity"><svg class="a-icon"><use href="#i-car"/></svg> Парковка</span>
+              <span class="a-amenity"><svg class="a-icon"><use href="#i-dumbbell"/></svg> Спортзал</span>
+            </div>
+            <div class="a-hotel__foot">
+              <div>
+                <span class="a-hotel__price">8 900 ₽</span>
+                <span class="a-hotel__per">/ ночь</span>
+              </div>
+              <button class="a-btn a-btn--primary a-btn--sm" data-a-toast="success" data-a-toast-title="Забронировано" data-a-toast-text="Гранд Отель Север — заезд 2 января.">Забронировать</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-demo">
+        <div class="a-demo__label">Горизонтальная карточка (результаты поиска)</div>
+        <div class="a-grid a-grid-2 a-gap-4">
+          <div class="a-hotel a-hotel--row a-hotel--interactive">
+            <div class="a-hotel__media" style="background: linear-gradient(135deg, #2563eb, #14b8a6);">
+            
+              <svg class="a-icon"><use href="#i-bed"/></svg>
+              <button class="a-fav" aria-label="В избранное"><svg class="a-icon a-icon--sm"><use href="#i-heart"/></svg></button>
+            </div>
+            <div class="a-hotel__body">
+              <div class="a-demo-row a-justify-between a-gap-3">
+                <div class="a-hotel__name">Лофт 12 — бутик-отель</div>
+                <span class="a-hotel__rating"><svg class="a-icon"><use href="#i-star"/></svg>9,2</span>
+              </div>
+              <div class="a-hotel__loc"><svg class="a-icon"><use href="#i-pin"/></svg> Казань, ул. Баумана, 12</div>
+              <div class="a-amenities">
+                <span class="a-amenity"><svg class="a-icon"><use href="#i-wifi"/></svg> Wi-Fi</span>
+                <span class="a-amenity"><svg class="a-icon"><use href="#i-utensils"/></svg> Завтрак</span>
+                <span class="a-amenity"><svg class="a-icon"><use href="#i-waves"/></svg> Терраса</span>
+              </div>
+              <div class="a-hotel__foot">
+                <div>
+                  <span class="a-hotel__price">4 500 ₽</span>
+                  <span class="a-hotel__per">/ ночь</span>
+                </div>
+                <button class="a-btn a-btn--outline a-btn--sm">Смотреть номера</button>
+              </div>
+            </div>
+          </div>
+          <div class="a-hotel a-hotel--row a-hotel--interactive">
+            <div class="a-hotel__media" style="background: linear-gradient(135deg, #14b8a6, #1e3a8a);">
+              <svg class="a-icon"><use href="#i-bed"/></svg>
+              <button class="a-fav" aria-label="В избранное"><svg class="a-icon a-icon--sm"><use href="#i-heart"/></svg></button>
+            </div>
+            <div class="a-hotel__body">
+              <div class="a-demo-row a-justify-between a-gap-3">
+                <div class="a-hotel__name">Хостел SkyPoint</div>
+                <span class="a-hotel__rating"><svg class="a-icon"><use href="#i-star"/></svg>8,4</span>
+              </div>
+              <div class="a-hotel__loc"><svg class="a-icon"><use href="#i-pin"/></svg> Сочи, ул. Навагинская, 9</div>
+              <div class="a-amenities">
+                <span class="a-amenity"><svg class="a-icon"><use href="#i-wifi"/></svg> Wi-Fi</span>
+                <span class="a-amenity"><svg class="a-icon"><use href="#i-car"/></svg> Парковка</span>
+                <span class="a-amenity"><svg class="a-icon"><use href="#i-waves"/></svg> Пляж рядом</span>
+              </div>
+              <div class="a-hotel__foot">
+                <div>
+                  <span class="a-hotel__price">1 900 ₽</span>
+                  <span class="a-hotel__per">/ ночь</span>
+                </div>
+                <button class="a-btn a-btn--outline a-btn--sm">Смотреть номера</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-hotel</b> __media __name __loc __stars __rating __reviews __amenities __foot · <b>.a-hotel--row</b> (горизонтальный) · <b>.a-amenity</b> · <b>.a-fav</b> · <b>.a-flag-row</b></div>
+      </div>
+    </section>
+
+    <!-- 03 Уведомления -->
+    <section class="a-section" id="alerts">
+      <div class="a-section__head">
+        <span class="a-eyebrow">03 · Обратная связь</span>
+        <h2>Уведомления</h2>
+        <p>Информационные сообщения четырёх типов с иконкой, заголовком и кнопкой закрытия. Крестик работает — демо живое.</p>
+      </div>
+      <div class="a-demo a-demo-col">
+        <div class="a-alert">
+          <svg class="a-icon a-alert__icon"><use href="#i-info"/></svg>
+          <div>
+            <div class="a-alert__title">Обновление 1.2 доступно</div>
+            Перезапустите приложение, чтобы применить новые компоненты и токены темы.
+          </div>
+          <button class="a-alert__close" aria-label="Закрыть"><svg class="a-icon a-icon--sm"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="a-alert a-alert--success">
+          <svg class="a-icon a-alert__icon"><use href="#i-check"/></svg>
+          <div>
+            <div class="a-alert__title">Изменения сохранены</div>
+            Настройки проекта «Aurora UI» успешно обновлены и применены ко всей команде.
+          </div>
+          <button class="a-alert__close" aria-label="Закрыть"><svg class="a-icon a-icon--sm"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="a-alert a-alert--warning">
+          <svg class="a-icon a-alert__icon"><use href="#i-warn"/></svg>
+          <div>
+            <div class="a-alert__title">Лимит хранилища — 92%</div>
+            Освободите место или перейдите на тариф «Про», чтобы не потерять доступ к загрузкам.
+          </div>
+          <button class="a-alert__close" aria-label="Закрыть"><svg class="a-icon a-icon--sm"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="a-alert a-alert--danger">
+          <svg class="a-icon a-alert__icon"><use href="#i-xc"/></svg>
+          <div>
+            <div class="a-alert__title">Не удалось сохранить</div>
+            Проверьте подключение к сети и попробуйте ещё раз через несколько секунд.
+          </div>
+          <button class="a-alert__close" aria-label="Закрыть"><svg class="a-icon a-icon--sm"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="a-hint"><b>.a-alert</b> · <b>--success -warning -danger -info</b> · .a-alert__icon / __title / __close</div>
+      </div>
+    </section>
+
+    <!-- 04 Карточки -->
+    <section class="a-section" id="cards">
+      <div class="a-section__head">
+        <span class="a-eyebrow">04 · Контейнеры</span>
+        <h2>Карточки</h2>
+        <p>Базовая карточка с шапкой и подвалом, стат-карточки для дашбордов, градиентная и стеклянная, карточка-функция и профиль. Наведите курсор на интерактивные.</p>
+      </div>
+
+      <div class="a-demo__label" style="margin-top:0">Стат-карточки</div>
+      <div class="a-grid a-grid-auto a-mb-5">
+        <div class="a-card a-card--interactive a-p-5 a-stat">
+          <div class="a-stat__top">
+            <span class="a-stat__label">Выручка за месяц</span>
+            <span class="a-stat__icon"><svg class="a-icon a-icon--sm"><use href="#i-card"/></svg></span>
+          </div>
+          <div class="a-stat__value a-tabular">842&nbsp;900&nbsp;₽</div>
+          <div class="a-demo-row a-gap-2">
+            <span class="a-stat__delta a-stat__delta--up">▲ 12,4%</span>
+            <span class="a-stat__note">к прошлому месяцу</span>
+          </div>
+        </div>
+        <div class="a-card a-card--interactive a-p-5 a-stat">
+          <div class="a-stat__top">
+            <span class="a-stat__label">Пользователи</span>
+            <span class="a-stat__icon a-stat__icon--info"><svg class="a-icon a-icon--sm"><use href="#i-users"/></svg></span>
+          </div>
+          <div class="a-stat__value a-tabular">12&nbsp;480</div>
+          <div class="a-demo-row a-gap-2">
+            <span class="a-stat__delta a-stat__delta--up">▲ 3,2%</span>
+            <span class="a-stat__note">новых: 386</span>
+          </div>
+        </div>
+        <div class="a-card a-card--interactive a-p-5 a-stat">
+          <div class="a-stat__top">
+            <span class="a-stat__label">Заказы</span>
+            <span class="a-stat__icon a-stat__icon--pink"><svg class="a-icon a-icon--sm"><use href="#i-bag"/></svg></span>
+          </div>
+          <div class="a-stat__value a-tabular">1&nbsp;934</div>
+          <div class="a-demo-row a-gap-2">
+            <span class="a-stat__delta a-stat__delta--down">▼ 2,1%</span>
+            <span class="a-stat__note">Средний чек 2&nbsp;140&nbsp;₽</span>
+          </div>
+        </div>
+        <div class="a-card a-card--interactive a-p-5 a-stat">
+          <div class="a-stat__top">
+            <span class="a-stat__label">Конверсия</span>
+            <span class="a-stat__icon a-stat__icon--success"><svg class="a-icon a-icon--sm"><use href="#i-target"/></svg></span>
+          </div>
+          <div class="a-stat__value a-tabular">4,7%</div>
+          <div class="a-demo-row a-gap-2">
+            <span class="a-stat__delta a-stat__delta--up">▲ 0,3 п.п.</span>
+            <span class="a-stat__note">цель — 5%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-demo a-mb-4">
+        <div class="a-demo__label">Базовая карточка</div>
+        <div class="a-grid a-grid-2 a-gap-4">
+          <div class="a-card">
+            <div class="a-card__header">
+              <div>
+                <div class="a-card__title">Настройки профиля</div>
+                <div class="a-card__sub">Как вас видят другие участники</div>
+              </div>
+              <svg class="a-icon a-text-faint"><use href="#i-sliders"/></svg>
+            </div>
+            <div class="a-card__body a-demo-col a-gap-4">
+              <label class="a-check"><input type="checkbox" class="a-switch" checked> Показывать статус «в сети»</label>
+              <label class="a-check"><input type="checkbox" class="a-switch"> Уведомления о новых проектах</label>
+              <label class="a-check"><input type="checkbox" class="a-switch" checked> Еженедельная сводка по почте</label>
+            </div>
+            <div class="a-card__footer a-demo-row a-justify-end">
+              <button class="a-btn a-btn--ghost a-btn--sm">Отмена</button>
+              <button class="a-btn a-btn--primary a-btn--sm">Сохранить</button>
+            </div>
+          </div>
+          <div class="a-card a-card--interactive">
+            <div class="a-card__media" style="background: linear-gradient(130deg,#1d4ed8,#3b82f6 55%,#0ea5e9);"></div>
+            <div class="a-card__body">
+              <div class="a-demo-row a-justify-between a-mb-2">
+                <span class="a-card__title">Проект «Aurora»</span>
+                <span class="a-badge a-badge--success a-badge--dot">В работе</span>
+              </div>
+              Дизайн-система для мобильного банка: 64 компонента, тёмная тема и библиотека иконок.
+              <div class="a-mt-4">
+                <div class="a-demo-row a-justify-between a-text-sm a-mb-2"><span class="a-text-muted">Готовность</span><span class="a-font-semibold a-tabular">72%</span></div>
+                <div class="a-progress"><div class="a-progress__bar" style="--a-progress-value: 72%"></div></div>
+              </div>
+              <div class="a-mt-5 a-demo-row a-justify-between">
+                <div class="a-avatar-group">
+                  <span class="a-avatar a-avatar--sm a-avatar--blue">АК</span>
+                  <span class="a-avatar a-avatar--sm a-avatar--teal">МС</span>
+                  <span class="a-avatar a-avatar--sm a-avatar--amber">ДП</span>
+                  <span class="a-avatar-group__more" style="width:32px;height:32px;font-size:11px">+3</span>
+                </div>
+                <span class="a-text-sm a-text-faint a-demo-row a-gap-1"><svg class="a-icon a-icon--sm"><use href="#i-clock"/></svg> до 24 дек</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-card</b> · __header __title __sub __body __footer __media · <b>.a-card--interactive</b> -flat</div>
+      </div>
+
+      <div class="a-demo a-mb-4">
+        <div class="a-demo__label">Градиентная, стеклянная и карточка-функция</div>
+        <div class="a-grid a-grid-3 a-gap-4">
+          <div class="a-card a-card--gradient">
+            <div class="a-card__body">
+              <span class="a-badge" style="background: rgba(255,255,255,.2); color:#fff;">Aurora Pro</span>
+              <div class="a-text-2xl a-font-bold a-mt-4" style="letter-spacing:-.02em;">1&nbsp;490&nbsp;₽<span class="a-text-base a-font-normal" style="color:rgba(255,255,255,.75)"> / мес</span></div>
+              <p class="a-mt-2 a-text-sm">Безлимитные проекты, приватные библиотеки и приоритетная поддержка.</p>
+              <button class="a-btn a-btn--light a-w-full a-mt-5">Перейти на Pro</button>
+            </div>
+          </div>
+          <div class="a-card a-card--gradient" style="background: linear-gradient(135deg,#0ea5e9,#1d4ed8);">
+            <div class="a-card__body">
+              <svg class="a-icon a-icon--lg a-mb-3"><use href="#i-zap"/></svg>
+              <div class="a-text-lg a-font-bold">Скорость — 98/100</div>
+              <p class="a-mt-2 a-text-sm">Один CSS-файл весом 97 КБ без рантайма: ни одного запроса к библиотекам.</p>
+              <button class="a-btn a-btn--light a-btn--sm a-mt-5">Подробнее <svg class="a-icon a-icon--sm"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="a-card a-card--interactive">
+            <div class="a-card__body a-feature">
+              <span class="a-feature__icon"><svg class="a-icon"><use href="#i-layers"/></svg></span>
+              <div class="a-feature__title">Готовые компоненты</div>
+              <p class="a-feature__text">18 групп элементов — от кнопок до модальных окон — собраны на общих токенах.</p>
+            </div>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-card--gradient</b> (фон — токен --a-gradient, кнопка <b>.a-btn--light</b>) · <b>.a-card--glass</b> · <b>.a-feature</b> __icon __title __text</div>
+      </div>
+
+      <div class="a-demo-gap a-grid a-grid-2 a-gap-4">
+        <div class="a-glass-stage">
+          <div class="a-card a-card--glass a-max-w-sm">
+            <div class="a-card__body">
+              <div class="a-card__title a-mb-2">Стеклянная карточка</div>
+              Мороз-эффект (backdrop-filter) поверх любого градиента или фото — продающая обложка, баннер, вход в продукт.
+            </div>
+          </div>
+        </div>
+        <div class="a-card a-card--flat a-border">
+          <div class="a-profile__cover"></div>
+          <div class="a-profile__body">
+            <span class="a-avatar a-avatar--xl a-avatar--grad a-profile__avatar">АК</span>
+            <div class="a-profile__name">Анна Ковалёва</div>
+            <div class="a-profile__role">Продуктовый дизайнер · Aurora Team</div>
+            <div class="a-profile__stats">
+              <div><div class="a-profile__num a-tabular">128</div><div class="a-profile__cap">проектов</div></div>
+              <div><div class="a-profile__num a-tabular">4,9</div><div class="a-profile__cap">рейтинг</div></div>
+              <div><div class="a-profile__num a-tabular">2,4к</div><div class="a-profile__cap">подписчиков</div></div>
+            </div>
+            <div class="a-profile__actions">
+              <button class="a-btn a-btn--primary a-btn--sm"><svg class="a-icon a-icon--sm"><use href="#i-plus"/></svg> Подписаться</button>
+              <button class="a-btn a-btn--outline a-btn--sm"><svg class="a-icon a-icon--sm"><use href="#i-mail"/></svg> Написать</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-demo a-mt-4">
+        <div class="a-demo__label">Пустое состояние</div>
+        <div class="a-card a-card--flat a-border">
+          <div class="a-empty">
+            <span class="a-empty__icon"><svg class="a-icon"><use href="#i-bag"/></svg></span>
+            <div class="a-empty__title">Заказов пока нет</div>
+            <div class="a-empty__text">Здесь появятся заказы после первых продаж в магазине.</div>
+            <button class="a-btn a-btn--outline a-btn--sm"><svg class="a-icon a-icon--sm"><use href="#i-plus"/></svg> Создать первый заказ</button>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-empty</b> __icon __title __text · <b>.a-stat</b> __icon __value __delta -up/-down · <b>.a-profile</b> · <b>.a-glass-stage</b> (только демо-подложка)</div>
+      </div>
+    </section>
+
+    <!-- 05 Формы -->
+    <section class="a-section" id="forms">
+      <div class="a-section__head">
+        <span class="a-eyebrow">07 · Ввод данных</span>
+        <h2>Формы</h2>
+        <p>Поля с размерами и состояниями валидации, селекты, чекбоксы и радио, переключатели, слайдер, группы с надстройками и поиск с иконкой.</p>
+      </div>
+      <div class="a-demo">
+        <form onsubmit="return false">
+          <div class="a-grid a-grid-2 a-gap-6">
+            <div>
+              <div class="a-field">
+                <label class="a-label a-label--req" for="f-name">Имя</label>
+                <input class="a-input" id="f-name" type="text" placeholder="Анна Ковалёва">
+              </div>
+              <div class="a-field a-field--error">
+                <label class="a-label" for="f-email">Email</label>
+                <input class="a-input" id="f-email" type="text" value="anna@">
+                <span class="a-field__msg">Введите корректный email — например, anna@company.ru</span>
+              </div>
+              <div class="a-field">
+                <label class="a-label" for="f-role">Роль в проекте</label>
+                <select class="a-select" id="f-role">
+                  <option>Продуктовый дизайнер</option>
+                  <option>Фронтенд-разработчик</option>
+                  <option>Аналитик</option>
+                  <option>Менеджер продукта</option>
+                </select>
+              </div>
+              <div class="a-field">
+                <label class="a-label" for="f-about">О проекте</label>
+                <textarea class="a-textarea" id="f-about" placeholder="Пара слов о задаче…"></textarea>
+                <span class="a-field__msg">Максимум 500 символов</span>
+              </div>
+              <div class="a-field a-field--success">
+                <label class="a-label" for="f-ok">Рабочее пространство</label>
+                <input class="a-input" id="f-ok" type="text" value="aurora-team" readonly>
+                <span class="a-field__msg">Адрес свободен — можно использовать</span>
+              </div>
+            </div>
+            <div>
+              <div class="a-field">
+                <label class="a-label">Поиск</label>
+                <div class="a-search">
+                  <span class="a-search__icon"><svg class="a-icon a-icon--sm"><use href="#i-search"/></svg></span>
+                  <input class="a-input" type="search" placeholder="Компоненты, классы, токены…">
+                </div>
+              </div>
+              <div class="a-field">
+                <label class="a-label">Сумма пожертвования</label>
+                <div class="a-input-group">
+                  <span class="a-input-group__addon">₽</span>
+                  <input class="a-input" type="text" value="2 500" inputmode="numeric">
+                </div>
+              </div>
+              <div class="a-field">
+                <label class="a-label">Промокод</label>
+                <div class="a-input-group">
+                  <input class="a-input" type="text" placeholder="AURORA-2026">
+                  <button class="a-btn a-btn--outline" type="button">Применить</button>
+                </div>
+              </div>
+              <div class="a-field">
+                <label class="a-label">Размеры полей</label>
+                <div class="a-demo-col a-gap-2">
+                  <input class="a-input a-input--sm" type="text" placeholder="Маленькое поле">
+                  <input class="a-input" type="text" placeholder="Обычное поле">
+                  <input class="a-input a-input--lg" type="text" placeholder="Большое поле">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="a-divider">
+
+          <div class="a-grid a-grid-3 a-gap-6">
+            <div class="a-demo-col a-gap-3">
+              <label class="a-check"><input type="checkbox" class="a-checkbox" checked> Запомнить меня</label>
+              <label class="a-check"><input type="checkbox" class="a-checkbox"> Согласен с условиями</label>
+              <label class="a-check"><input type="checkbox" class="a-checkbox" id="f-indet" checked> Выбраны все задачи</label>
+            </div>
+            <div class="a-demo-col a-gap-3">
+              <label class="a-check"><input type="radio" class="a-radio" name="plan" checked> Тариф «Базовый»</label>
+              <label class="a-check"><input type="radio" class="a-radio" name="plan"> Тариф «Команда»</label>
+              <label class="a-check"><input type="radio" class="a-radio" name="plan" disabled> Тариф «Корпоративный»</label>
+            </div>
+            <div class="a-demo-col a-gap-4">
+              <label class="a-check"><input type="checkbox" class="a-switch" checked> Уведомления по email</label>
+              <label class="a-check"><input type="checkbox" class="a-switch"> Двухфакторная защита</label>
+              <div>
+                <div class="a-demo-row a-justify-between a-mb-2"><label class="a-label">Радиус скругления</label><span class="range-val" id="rangeVal">50%</span></div>
+                <input type="range" class="a-range" min="0" max="100" value="50" data-output="#rangeVal">
+              </div>
+            </div>
+          </div>
+
+          <hr class="a-divider">
+
+          <div class="a-demo-row a-justify-end a-gap-3">
+            <button class="a-btn a-btn--ghost" type="reset">Сбросить</button>
+            <button class="a-btn a-btn--primary" type="submit"><svg class="a-icon a-icon--sm"><use href="#i-check"/></svg> Сохранить настройки</button>
+          </div>
+        </form>
+        <div class="a-hint"><b>.a-field</b> (-error/-success) __label __msg · <b>.a-input</b> -sm/-lg/-error/-success · <b>.a-textarea</b> · <b>.a-select</b> · <b>.a-input-group</b> __addon · <b>.a-search</b> · <b>.a-checkbox</b> · <b>.a-radio</b> · <b>.a-switch</b> · <b>.a-range</b></div>
+      </div>
+    </section>
+
+    <!-- 06 Таблицы -->
+    <section class="a-section" id="tables">
+      <div class="a-section__head">
+        <span class="a-eyebrow">08 · Данные</span>
+        <h2>Таблицы</h2>
+        <p>Таблица заказов со встроенными бейджами и аватарами плюс компактная таблица задач. На узких экранах включается горизонтальная прокрутка.</p>
+      </div>
+      <div class="a-demo a-demo-col a-gap-6">
+        <div class="a-table-wrap">
+          <table class="a-table a-table--hover">
+            <thead>
+              <tr>
+                <th>Клиент</th>
+                <th>Заказ</th>
+                <th>Статус</th>
+                <th class="a-numeric">Сумма</th>
+                <th>Дата</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="a-table__cell"><span class="a-avatar a-avatar--sm a-avatar--blue">АК</span><div><div class="a-table__name">Анна Ковалёва</div><div class="a-table__email">anna@aurora.ru</div></div></div></td>
+                <td class="a-mono a-text-sm">#AU-1082</td>
+                <td><span class="a-badge a-badge--success a-badge--dot">Оплачен</span></td>
+                <td class="a-numeric">18 400 ₽</td>
+                <td>14 декабря</td>
+              </tr>
+              <tr>
+                <td><div class="a-table__cell"><span class="a-avatar a-avatar--sm a-avatar--teal">МС</span><div><div class="a-table__name">Марк Соколов</div><div class="a-table__email">mark@studio.io</div></div></div></td>
+                <td class="a-mono a-text-sm">#AU-1081</td>
+                <td><span class="a-badge a-badge--warning a-badge--dot">В обработке</span></td>
+                <td class="a-numeric">7 900 ₽</td>
+                <td>14 декабря</td>
+              </tr>
+              <tr>
+                <td><div class="a-table__cell"><span class="a-avatar a-avatar--sm a-avatar--amber">ДП</span><div><div class="a-table__name">Дарья Петрова</div><div class="a-table__email">daria@design.club</div></div></div></td>
+                <td class="a-mono a-text-sm">#AU-1080</td>
+                <td><span class="a-badge a-badge--info a-badge--dot">Отправлен</span></td>
+                <td class="a-numeric">25 300 ₽</td>
+                <td>13 декабря</td>
+              </tr>
+              <tr>
+                <td><div class="a-table__cell"><span class="a-avatar a-avatar--sm a-avatar--rose">ЕС</span><div><div class="a-table__name">Егор Смирнов</div><div class="a-table__email">egor@shop.dev</div></div></div></td>
+                <td class="a-mono a-text-sm">#AU-1079</td>
+                <td><span class="a-badge a-badge--danger a-badge--dot">Отменён</span></td>
+                <td class="a-numeric">3 150 ₽</td>
+                <td>12 декабря</td>
+              </tr>
+              <tr>
+                <td><div class="a-table__cell"><span class="a-avatar a-avatar--sm a-avatar--sky">ИВ</span><div><div class="a-table__name">Ирина Волкова</div><div class="a-table__email">irina@craft.ru</div></div></div></td>
+                <td class="a-mono a-text-sm">#AU-1078</td>
+                <td><span class="a-badge a-badge--success a-badge--dot">Оплачен</span></td>
+                <td class="a-numeric">42 000 ₽</td>
+                <td>11 декабря</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="a-grid a-grid-2 a-gap-6">
+          <div class="a-table-wrap">
+            <table class="a-table a-table--striped a-table--compact" style="min-width: 420px;">
+              <thead>
+                <tr><th>Задача</th><th>Приоритет</th><th>Срок</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="a-truncate">Сверстать модальные окна</td><td><span class="a-badge a-badge--danger">Высокий</span></td><td>сегодня</td></tr>
+                <tr><td class="a-truncate">Токены тёмной темы</td><td><span class="a-badge a-badge--warning">Средний</span></td><td>18 дек</td></tr>
+                <tr><td class="a-truncate">Иконки для чипов</td><td><span class="a-badge a-badge--neutral">Низкий</span></td><td>19 дек</td></tr>
+                <tr><td class="a-truncate">Тесты доступности</td><td><span class="a-badge a-badge--warning">Средний</span></td><td>20 дек</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="a-demo-col a-gap-4">
+            <div class="a-card a-card--flat a-border a-p-5">
+              <div class="a-card__title a-mb-4">Сводка за неделю</div>
+              <div class="a-demo-col a-gap-4">
+                <div>
+                  <div class="a-demo-row a-justify-between a-text-sm a-mb-2"><span class="a-text-muted">Спринт 24</span><span class="a-font-semibold a-tabular">82%</span></div>
+                  <div class="a-progress"><div class="a-progress__bar a-progress__bar--success" style="--a-progress-value: 82%"></div></div>
+                </div>
+                <div>
+                  <div class="a-demo-row a-justify-between a-text-sm a-mb-2"><span class="a-text-muted">Ревью кода</span><span class="a-font-semibold a-tabular">54%</span></div>
+                  <div class="a-progress a-progress--sm"><div class="a-progress__bar a-progress__bar--striped" style="--a-progress-value: 54%"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="a-code-block">&lt;div class="a-table-wrap"&gt;
+  &lt;table class="a-table a-table--hover"&gt;
+    …
+  &lt;/table&gt;
+&lt;/div&gt;</div>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-table-wrap</b> · <b>.a-table</b> (--hover --striped --compact) · <b>.a-numeric</b> · .a-table__cell/__name/__email</div>
+      </div>
+    </section>
+
+    <!-- 07 Индикаторы -->
+    <section class="a-section" id="progress">
+      <div class="a-section__head">
+        <span class="a-eyebrow">09 · Состояния</span>
+        <h2>Прогресс и лоадеры</h2>
+        <p>Полосы прогресса четырёх цветов и трёх высот, кольцевые индикаторы на conic-gradient, спиннеры и скелетон-плейсхолдеры с шиммером.</p>
+      </div>
+      <div class="a-demo a-demo-col a-gap-6">
+        <div class="a-grid a-grid-2 a-gap-8 a-items-center">
+          <div class="a-demo-col a-gap-4">
+            <div>
+              <div class="a-demo-row a-justify-between a-text-sm a-mb-2"><span class="a-text-muted">Загрузка файлов</span><span class="a-font-semibold a-tabular">65%</span></div>
+              <div class="a-progress"><div class="a-progress__bar" style="--a-progress-value: 65%"></div></div>
+            </div>
+            <div>
+              <div class="a-demo-row a-justify-between a-text-sm a-mb-2"><span class="a-text-muted">Резервная копия</span><span class="a-font-semibold a-tabular">82%</span></div>
+              <div class="a-progress"><div class="a-progress__bar a-progress__bar--success" style="--a-progress-value: 82%"></div></div>
+            </div>
+            <div>
+              <div class="a-demo-row a-justify-between a-text-sm a-mb-2"><span class="a-text-muted">Место на диске</span><span class="a-font-semibold a-tabular">92%</span></div>
+              <div class="a-progress a-progress--lg"><div class="a-progress__bar a-progress__bar--danger" style="--a-progress-value: 92%"></div></div>
+            </div>
+            <div>
+              <div class="a-demo-row a-justify-between a-text-sm a-mb-2"><span class="a-text-muted">Индексация</span><span class="a-font-semibold a-tabular">47%</span></div>
+              <div class="a-progress"><div class="a-progress__bar a-progress__bar--warning a-progress__bar--striped" style="--a-progress-value: 47%"></div></div>
+            </div>
+          </div>
+          <div class="a-demo-row a-justify-center a-gap-8">
+            <div class="a-ring" style="--a-ring-value: 72"><span class="a-ring__label">72%</span></div>
+            <div class="a-ring a-ring--success" style="--a-ring-value: 90"><span class="a-ring__label">90%</span></div>
+            <div class="a-ring a-ring--warning" style="--a-ring-value: 45"><span class="a-ring__label">45%</span></div>
+          </div>
+        </div>
+        <hr class="a-divider">
+        <div class="a-grid a-grid-2 a-gap-8 a-items-center">
+          <div class="a-demo-row a-gap-6 a-items-center">
+            <span class="a-spinner"></span>
+            <span class="a-spinner a-spinner--sm"></span>
+            <span class="a-spinner a-spinner--lg"></span>
+            <span class="a-spinner a-spinner--white" style="background: var(--a-gradient); border-radius: 50%; padding: 8px;"></span>
+            <span class="a-text-sm a-text-muted">Спиннеры: sm · md · lg · на градиенте</span>
+          </div>
+          <div class="a-card a-card--flat a-border a-p-5">
+            <div class="a-demo-row a-gap-4 a-items-start">
+              <span class="a-skeleton a-skeleton--avatar"></span>
+              <div class="a-flex-1 a-demo-col a-gap-3">
+                <span class="a-skeleton a-skeleton--title"></span>
+                <span class="a-skeleton a-skeleton--line"></span>
+                <span class="a-skeleton a-skeleton--line-60"></span>
+              </div>
+            </div>
+            <span class="a-skeleton a-skeleton--block a-mt-5" style="display:block"></span>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-progress</b> (--sm --lg) · <b>.a-progress__bar</b> --success -warning -danger -info --striped (ширина — <b>--a-progress-value</b>) · <b>.a-ring</b> (--a-ring-value) · <b>.a-spinner</b> --sm/-lg/-white · <b>.a-skeleton</b> --title/-line/-avatar/-block</div>
+      </div>
+    </section>
+
+    <!-- 08 Аватары -->
+    <section class="a-section" id="avatars">
+      <div class="a-section__head">
+        <span class="a-eyebrow">10 · Люди</span>
+        <h2>Аватары</h2>
+        <p>Пять размеров, палитра мягких фонов под инициалы, точки статуса, скруглённые квадраты и стек группой с «хвостом».</p>
+      </div>
+      <div class="a-demo a-demo-col a-gap-6">
+        <div class="a-demo__label">Размеры</div>
+        <div class="a-demo-row a-items-end">
+          <span class="a-avatar a-avatar--xs">АК</span>
+          <span class="a-avatar a-avatar--sm">АК</span>
+          <span class="a-avatar">АК</span>
+          <span class="a-avatar a-avatar--lg">АК</span>
+          <span class="a-avatar a-avatar--xl">АК</span>
+        </div>
+        <div class="a-demo__label">Палитра и статусы</div>
+        <div class="a-demo-row">
+          <span class="a-avatar a-avatar--blue">АК</span>
+          <span class="a-avatar a-avatar--teal">МС</span>
+          <span class="a-avatar a-avatar--amber">ДП</span>
+          <span class="a-avatar a-avatar--rose">ЕС</span>
+          <span class="a-avatar a-avatar--sky">ИВ</span>
+          <span class="a-avatar a-avatar--grad"><svg class="a-icon"><use href="#i-user-plus"/></svg></span>
+          <span class="a-avatar a-avatar--teal a-avatar--online">МС</span>
+          <span class="a-avatar a-avatar--amber a-avatar--away">ДП</span>
+          <span class="a-avatar a-avatar--rose a-avatar--busy">ЕС</span>
+        </div>
+        <div class="a-demo__label">Квадратные и группа</div>
+        <div class="a-demo-row a-justify-between">
+          <div class="a-demo-row">
+            <span class="a-avatar a-avatar--rounded a-avatar--blue">АК</span>
+            <span class="a-avatar a-avatar--rounded a-avatar--teal">МС</span>
+            <span class="a-avatar a-avatar--rounded a-avatar--amber">ДП</span>
+          </div>
+          <div class="a-avatar-group">
+            <span class="a-avatar a-avatar--blue">АК</span>
+            <span class="a-avatar a-avatar--teal">МС</span>
+            <span class="a-avatar a-avatar--amber">ДП</span>
+            <span class="a-avatar a-avatar--rose">ЕС</span>
+            <span class="a-avatar-group__more">+7</span>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-avatar</b> (--xs -sm -lg -xl --rounded) · --blue -teal -amber -rose -sky -grad · --online -away -busy · <b>.a-avatar-group</b> + __more</div>
+      </div>
+    </section>
+
+    <!-- 09 Вкладки -->
+    <section class="a-section" id="tabs">
+      <div class="a-section__head">
+        <span class="a-eyebrow">11 · Переключение</span>
+        <h2>Вкладки</h2>
+        <p>Два стиля: подчёркнутые вкладки с панелями содержимого и сегментный переключатель-«пилюли». Оба варианта кликабельны.</p>
+      </div>
+      <div class="a-demo a-demo-col a-gap-6">
+        <div data-a-tabs>
+          <div class="a-tabs" role="tablist">
+            <button class="a-tab is-active" data-tab="overview">Обзор</button>
+            <button class="a-tab" data-tab="analytics">Аналитика</button>
+            <button class="a-tab" data-tab="team">Команда</button>
+          </div>
+          <div class="a-tab-panel is-active a-pt-4" data-panel="overview">
+            <p class="a-text-secondary a-leading-relaxed">Проект «Aurora» закрыл спринт на 82%: сдали токены тёмной темы и библиотеку иконок. Следующая цель — документация компонентов и примеры интеграции.</p>
+            <div class="a-demo-row a-gap-2 a-mt-4">
+              <span class="a-badge a-badge--success a-badge--dot">Спринт идёт</span>
+              <span class="a-badge a-badge--neutral">24-й спринт</span>
+            </div>
+          </div>
+          <div class="a-tab-panel a-pt-4" data-panel="analytics">
+            <div class="a-grid a-grid-3 a-gap-4">
+              <div class="a-card a-card--flat a-border a-p-4 a-stat"><span class="a-stat__label">Сессии</span><span class="a-stat__value a-tabular">48,2к</span></div>
+              <div class="a-card a-card--flat a-border a-p-4 a-stat"><span class="a-stat__label">Отказы</span><span class="a-stat__value a-tabular">2,1%</span></div>
+              <div class="a-card a-card--flat a-border a-p-4 a-stat"><span class="a-stat__label">Время на сайте</span><span class="a-stat__value a-tabular">4м 32с</span></div>
+            </div>
+          </div>
+          <div class="a-tab-panel a-pt-4" data-panel="team">
+            <div class="a-demo-row a-gap-6">
+              <div class="a-avatar-group">
+                <span class="a-avatar a-avatar--blue">АК</span>
+                <span class="a-avatar a-avatar--teal">МС</span>
+                <span class="a-avatar a-avatar--amber">ДП</span>
+                <span class="a-avatar-group__more">+5</span>
+              </div>
+              <p class="a-text-secondary a-text-sm">9 участников: дизайн, фронтенд и аналитика.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="a-tabs--pill a-btn-group a-btn-group--pill" role="tablist" style="margin-bottom: 16px;">
+            <button class="a-btn a-btn--ghost" data-a-tabs-pill="day">День</button>
+            <button class="a-btn a-btn--ghost is-active" data-a-tabs-pill="week">Неделя</button>
+            <button class="a-btn a-btn--ghost" data-a-tabs-pill="month">Месяц</button>
+          </div>
+          <p class="a-text-sm a-text-secondary" id="pillOutput">За неделю: 12 480 визитов, конверсия 4,7% — лучший показатель за квартал.</p>
+        </div>
+        <div class="a-hint"><b>.a-tabs</b> + <b>.a-tab</b> (.is-active) + <b>.a-tab-panel</b> · <b>.a-tabs--pill</b> · обёртка <b>[data-a-tabs]</b> связывает кнопки data-tab с панелями data-panel</div>
+      </div>
+    </section>
+
+    <!-- 10 Аккордеон -->
+    <section class="a-section" id="accordion">
+      <div class="a-section__head">
+        <span class="a-eyebrow">12 · Сворачивание</span>
+        <h2>Аккордеон</h2>
+        <p>Чистый CSS на нативных <code class="a-code">&lt;details&gt;</code>: доступность из коробки, плавный поворот шеврона, без строчки JavaScript.</p>
+      </div>
+      <div class="a-demo">
+        <div class="a-accordion">
+          <details open>
+            <summary>Что такое Aurora UI и чем он отличается от Tailwind?</summary>
+            <div class="a-accordion__body">Aurora UI — готовая дизайн-система: компоненты уже собраны в единый стиль (кнопки, карточки, формы, оверлеи). Tailwind даёт строительные блоки-утилиты, из которых стиль собираешь сам; Aurora предлагает оба слоя — компоненты и утилиты — на общих токенах.</div>
+          </details>
+          <details>
+            <summary>Нужны ли сборка и зависимости?</summary>
+            <div class="a-accordion__body">Нет. Фреймворк — один CSS-файл без препроцессоров, плагинов и JavaScript-рантайма. Подключите его через <span class="a-code">&lt;link&gt;</span> — и все компоненты заработают. Иконки подойдут любые: в демо используется встроенный SVG-спрайт.</div>
+          </details>
+          <details>
+            <summary>Как включить тёмную тему?</summary>
+            <div class="a-accordion__body">Добавьте атрибут <span class="a-code">data-theme="dark"</span> к элементу <span class="a-code">&lt;html&gt;</span>. Все цвета, тени и чевроны перезапишутся автоматически. Кнопка с иконкой луны в шапке демо переключает тему на лету.</div>
+          </details>
+          <details>
+            <summary>Как переопределить фирменные цвета?</summary>
+            <div class="a-accordion__body">Все цвета — CSS-переменные. Достаточно переопределить <span class="a-code">--a-primary</span> и градиент <span class="a-code">--a-gradient</span> в своём <span class="a-code">:root</span> — компоненты и утилиты подстроятся, остальная палитра сохранится.</div>
+          </details>
+        </div>
+        <div class="a-hint"><b>.a-accordion</b> → details · summary · <b>.a-accordion__body</b> · открытое состояние — details[open]</div>
+      </div>
+    </section>
+
+    <!-- 13 Тарифы и баннер -->
+    <section class="a-section" id="pricing">
+      <div class="a-section__head">
+        <span class="a-eyebrow">13 · Продажи</span>
+        <h2>Тарифы и баннер</h2>
+        <p>Таблица тарифов со списком возможностей и выделенным планом, плюс градиентный баннер-призыв — универсальный блок для лендингов и SaaS.</p>
+      </div>
+      <div class="a-demo a-demo-col a-gap-6">
+        <div class="a-grid a-grid-3 a-gap-4 a-items-stretch">
+          <div class="a-price">
+            <div class="a-price__name">Базовый</div>
+            <div class="a-price__value">0 ₽ <small>/ мес</small></div>
+            <div class="a-price__period">Для одного человека и небольших опытов</div>
+            <div class="a-price__list">
+              <div class="a-price__item a-price__item--on"><svg class="a-icon"><use href="#i-check"/></svg> 1 проект</div>
+              <div class="a-price__item a-price__item--on"><svg class="a-icon"><use href="#i-check"/></svg> Все базовые компоненты</div>
+              <div class="a-price__item a-price__item--on"><svg class="a-icon"><use href="#i-check"/></svg> Сообщество и документация</div>
+              <div class="a-price__item a-price__item--off"><svg class="a-icon"><use href="#i-x"/></svg> Приватные библиотеки</div>
+              <div class="a-price__item a-price__item--off"><svg class="a-icon"><use href="#i-x"/></svg> Приоритетная поддержка</div>
+            </div>
+            <button class="a-btn a-btn--outline">Начать бесплатно</button>
+          </div>
+          <div class="a-price a-price--featured">
+            <span class="a-badge a-badge--grad a-price__flag">Популярный</span>
+            <div class="a-price__name">Команда</div>
+            <div class="a-price__value">1 490 ₽ <small>/ мес</small></div>
+            <div class="a-price__period">Для продуктовых команд до 10 человек</div>
+            <div class="a-price__list">
+              <div class="a-price__item a-price__item--on"><svg class="a-icon"><use href="#i-check"/></svg> Безлимитные проекты</div>
+              <div class="a-price__item a-price__item--on"><svg class="a-icon"><use href="#i-check"/></svg> Тёмная тема и токены</div>
+              <div class="a-price__item a-price__item--on"><svg class="a-icon"><use href="#i-check"/></svg> Приватные библиотеки</div>
+              <div class="a-price__item a-price__item--on"><svg class="a-icon"><use href="#i-check"/></svg> Совместная работа</div>
+              <div class="a-price__item a-price__item--off"><svg class="a-icon"><use href="#i-x"/></svg> Выделенный менеджер</div>
+            </div>
+            <button class="a-btn a-btn--primary" data-a-toast="success" data-a-toast-title="Тариф выбран" data-a-toast-text="«Команда» — 1 490 ₽/мес, следующее списание 18 января.">Выбрать план</button>
+          </div>
+          <div class="a-price">
+            <div class="a-price__name">Корпорация</div>
+            <div class="a-price__value">4 900 ₽ <small>/ мес</small></div>
+            <div class="a-price__period">Для компаний с особыми требованиями</div>
+            <div class="a-price__list">
+              <div class="a-price__item a-price__item--on"><svg class="a-icon"><use href="#i-check"/></svg> Всё из тарифа «Команда»</div>
+              <div class="a-price__item a-price__item--on"><svg class="a-icon"><use href="#i-check"/></svg> SSO и аудит доступа</div>
+              <div class="a-price__item a-price__item--on"><svg class="a-icon"><use href="#i-check"/></svg> Выделенный менеджер</div>
+              <div class="a-price__item a-price__item--on"><svg class="a-icon"><use href="#i-check"/></svg> SLA 99,9% и поддержка 24/7</div>
+              <div class="a-price__item a-price__item--on"><svg class="a-icon"><use href="#i-check"/></svg> Хостинг данных в РФ</div>
+            </div>
+            <button class="a-btn a-btn--outline">Связаться с нами</button>
+          </div>
+        </div>
+
+        <div class="a-banner">
+          <div>
+            <div class="a-banner__title">Запустите свой магазин за выходные</div>
+            <p class="a-banner__text">Карточки товаров, корзина, оформление заказа и уведомления уже собраны. Осталось подключить один CSS-файл и добавить свои данные.</p>
+          </div>
+          <div class="a-banner__actions">
+            <button class="a-btn a-btn--light" data-a-toast="info" data-a-toast-title="Aurora UI" data-a-toast-text="Подключите aurora-ui.css — и собирайте страницы из готовых блоков.">Начать сейчас</button>
+            <button class="a-btn a-btn--ghost-light">Посмотреть примеры</button>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-price</b> __name __value __period __list __item (--on/--off) · <b>.a-price--featured</b> + __flag · <b>.a-banner</b> __title __text __actions · <b>.a-btn--light</b> / <b>.a-btn--ghost-light</b> (на градиенте)</div>
+      </div>
+    </section>
+
+    <!-- 14 Отзывы -->
+    <section class="a-section" id="reviews">
+      <div class="a-section__head">
+        <span class="a-eyebrow">14 · Доверие</span>
+        <h2>Отзывы</h2>
+        <p>Карточки отзывов с рейтингом и датой — для витрин товаров, страниц отелей и лендингов. Подходят и как блок «о нас говорят клиенты».</p>
+      </div>
+      <div class="a-rate-summary a-mb-4">
+        <div class="a-rate-summary__left">
+          <div class="a-rate-summary__score">4,8</div>
+          <span class="a-stars a-stars--lg"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg></span>
+          <div class="a-rate-summary__hint">761 отзыв за последний год</div>
+        </div>
+        <div class="a-rate-summary__rows">
+          <div class="a-rate-summary__row"><svg class="a-icon"><use href="#i-star"/></svg><span>5</span><div class="a-rate-summary__track"><span class="a-rate-summary__fill" style="--w: 78%"></span></div><b class="a-rate-summary__pct">78%</b></div>
+          <div class="a-rate-summary__row"><svg class="a-icon"><use href="#i-star"/></svg><span>4</span><div class="a-rate-summary__track"><span class="a-rate-summary__fill" style="--w: 15%"></span></div><b class="a-rate-summary__pct">15%</b></div>
+          <div class="a-rate-summary__row"><svg class="a-icon"><use href="#i-star"/></svg><span>3</span><div class="a-rate-summary__track"><span class="a-rate-summary__fill" style="--w: 4%"></span></div><b class="a-rate-summary__pct">4%</b></div>
+          <div class="a-rate-summary__row"><svg class="a-icon"><use href="#i-star"/></svg><span>2</span><div class="a-rate-summary__track"><span class="a-rate-summary__fill" style="--w: 2%"></span></div><b class="a-rate-summary__pct">2%</b></div>
+          <div class="a-rate-summary__row"><svg class="a-icon"><use href="#i-star"/></svg><span>1</span><div class="a-rate-summary__track"><span class="a-rate-summary__fill" style="--w: 1%"></span></div><b class="a-rate-summary__pct">1%</b></div>
+        </div>
+      </div>
+      <div class="a-grid a-grid-auto a-gap-4">
+        <div class="a-review">
+          <div class="a-review__head">
+            <span class="a-avatar a-avatar--blue">АК</span>
+            <div>
+              <div class="a-review__name">Анна Ковалёва</div>
+              <div class="a-review__date">14 декабря 2026 · проверенный отзыв</div>
+            </div>
+          </div>
+          <span class="a-stars"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg></span>
+          <p class="a-review__text">Наушники пришли за день, звук отличный, шумоподавление спасает в метро. Кейс компактный, держит заряд всю неделю.</p>
+          <div class="a-review__foot"><span class="a-badge a-badge--success a-badge--dot">Рекомендует</span><span class="a-text-xs a-text-faint">Aurora Sound Pro</span></div>
+        </div>
+        <div class="a-review">
+          <div class="a-review__head">
+            <span class="a-avatar a-avatar--teal">МС</span>
+            <div>
+              <div class="a-review__name">Марк Соколов</div>
+              <div class="a-review__date">11 декабря 2026 · проверенный отзыв</div>
+            </div>
+          </div>
+          <span class="a-stars"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon is-off"><use href="#i-star"/></svg></span>
+          <p class="a-review__text">Отель соответствовал описанию: завтрак хороший, до центра пять минут. Четыре звезды за медленный Wi-Fi на верхнем этаже.</p>
+          <div class="a-review__foot"><span class="a-badge a-badge--info a-badge--dot">Отели</span><span class="a-text-xs a-text-faint">Aurora Bay 5★</span></div>
+        </div>
+        <div class="a-review">
+          <div class="a-review__head">
+            <span class="a-avatar a-avatar--amber">ДП</span>
+            <div>
+              <div class="a-review__name">Дарья Петрова</div>
+              <div class="a-review__date">6 декабря 2026 · проверенный отзыв</div>
+            </div>
+          </div>
+          <span class="a-stars"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg></span>
+          <p class="a-review__text">Клавиатура — любовь с первого нажатия. Свитчи тихие, подставка удобная, кабель съёмный. Брала со скидкой, цена отличная.</p>
+          <div class="a-review__foot"><span class="a-badge a-badge--success a-badge--dot">Рекомендует</span><span class="a-text-xs a-text-faint">Type-75</span></div>
+        </div>
+        <div class="a-review">
+          <div class="a-review__head">
+            <span class="a-avatar a-avatar--rose">ЛС</span>
+            <div>
+              <div class="a-review__name">Лида Савельева</div>
+              <div class="a-review__date">2 декабря 2026 · проверенный отзыв</div>
+            </div>
+          </div>
+          <span class="a-stars"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg></span>
+          <div class="a-review__product">
+            <div class="a-review__photo" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);"><svg class="a-icon"><use href="#i-headphones"/></svg></div>
+            <div class="a-min-w-0">
+              <div class="a-review__pname a-truncate">Наушники Aurora Sound Pro</div>
+              <div class="a-review__pprice">12 990 ₽ · цвет «полночный синий»</div>
+            </div>
+          </div>
+          <p class="a-review__text">Брала к поездке на море — в самолёте шумоподавление творит чудеса. Кейс плоский, в сумку помещается без проблем.</p>
+          <div class="a-review__foot"><span class="a-rate-pill a-rate-pill--high"><svg class="a-icon"><use href="#i-star"/></svg>5,0</span><span class="a-text-xs a-text-faint">Aurora Sound Pro</span></div>
+        </div>
+        <div class="a-review">
+          <div class="a-review__head">
+            <span class="a-avatar a-avatar--sky">РГ</span>
+            <div>
+              <div class="a-review__name">Роман Гущин</div>
+              <div class="a-review__date">28 ноября 2026 · проверенный отзыв</div>
+            </div>
+          </div>
+          <span class="a-stars"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon is-off"><use href="#i-star"/></svg></span>
+          <p class="a-review__text">Колонка за свои деньги огонь, но доставка задержалась на день. Поддержка на связи, извинились и вернули часть стоимости баллами.</p>
+          <div class="a-review__reply">
+            <div class="a-review__reply-head"><svg class="a-icon"><use href="#i-message"/></svg> Ответ Aurora</div>
+            Роман, спасибо за честный отзыв! Компенсировали задержку баллами и ускорили доставку следующего заказа.
+          </div>
+        </div>
+      </div>
+      <div class="a-demo a-mt-4">
+        <div class="a-hint" style="margin-top: 0; border-top: none;"><b>.a-review</b> __head __name __date __text __foot __product/__photo/__pname/__pprice __reply/__reply-head · сводка — <b>.a-rate-summary</b> · рейтинг — <b>.a-stars</b></div>
+      </div>
+    </section>
+
+    <!-- 15 Шаги и таймлайн -->
+    <section class="a-section" id="steps">
+      <div class="a-section__head">
+        <span class="a-eyebrow">15 · Процессы</span>
+        <h2>Шаги и таймлайн</h2>
+        <p>Степпер для оформления заказа и вертикальный таймлайн для истории статусов — любых процессов: доставки, одобрения, регистрации.</p>
+      </div>
+      <div class="a-demo a-demo-col a-gap-6">
+        <div>
+          <div class="a-demo__label">Степпер оформления заказа</div>
+          <div class="a-stepper">
+            <div class="a-stepper__item is-done"><span class="a-stepper__dot"><svg class="a-icon"><use href="#i-check"/></svg></span><span class="a-stepper__label">Корзина</span></div>
+            <div class="a-stepper__item is-done"><span class="a-stepper__dot"><svg class="a-icon"><use href="#i-check"/></svg></span><span class="a-stepper__label">Доставка</span></div>
+            <div class="a-stepper__item is-active"><span class="a-stepper__dot">3</span><span class="a-stepper__label">Оплата</span></div>
+            <div class="a-stepper__item"><span class="a-stepper__dot">4</span><span class="a-stepper__label">Подтверждение</span></div>
+          </div>
+        </div>
+        <hr class="a-divider">
+        <div class="a-grid a-grid-2 a-gap-8">
+          <div>
+            <div class="a-demo__label">Таймлайн доставки</div>
+            <div class="a-timeline">
+              <div class="a-timeline__item is-done">
+                <span class="a-timeline__dot"></span>
+                <div class="a-timeline__time">14 декабря, 10:24</div>
+                <div class="a-timeline__title">Заказ собран на складе</div>
+                <div class="a-timeline__text">Проверка комплектации пройдена, упаковано в 2 места.</div>
+              </div>
+              <div class="a-timeline__item is-done">
+                <span class="a-timeline__dot"></span>
+                <div class="a-timeline__time">15 декабря, 08:02</div>
+                <div class="a-timeline__title">Передано в доставку</div>
+                <div class="a-timeline__text">Курьерская служба Aurora Express, трек AU-771204.</div>
+              </div>
+              <div class="a-timeline__item">
+                <span class="a-timeline__dot"></span>
+                <div class="a-timeline__time">Ожидается 17 декабря</div>
+                <div class="a-timeline__title">Доставка в пункт выдачи</div>
+                <div class="a-timeline__text">Пункт выдачи на ул. Ленина, 15 — до 21:00.</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="a-demo__label">Таймлайн проекта</div>
+            <div class="a-timeline">
+              <div class="a-timeline__item is-success">
+                <span class="a-timeline__dot"></span>
+                <div class="a-timeline__time">Спринт 23</div>
+                <div class="a-timeline__title">Токены и иконки — готово</div>
+                <div class="a-timeline__text">Утверждены палитра, тени и радиусы всех уровней.</div>
+              </div>
+              <div class="a-timeline__item">
+                <span class="a-timeline__dot"></span>
+                <div class="a-timeline__time">Спринт 24 — сейчас</div>
+                <div class="a-timeline__title">Коммерческие компоненты</div>
+                <div class="a-timeline__text">Карточки товаров и отелей в ревью, корзина в разработке.</div>
+              </div>
+              <div class="a-timeline__item is-danger">
+                <span class="a-timeline__dot"></span>
+                <div class="a-timeline__time">Спринт 25 — риск</div>
+                <div class="a-timeline__title">Документация API</div>
+                <div class="a-timeline__text">Нужен технический писатель — срок под угрозой.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-stepper</b> __item (.is-done/.is-active) __dot __label · <b>.a-timeline</b> __item (.is-done/.is-success/.is-danger) __dot __time __title __text</div>
+      </div>
+    </section>
+
+    <!-- 16 Чат -->
+    <section class="a-section" id="chat">
+      <div class="a-section__head">
+        <span class="a-eyebrow">16 · Общение</span>
+        <h2>Чат</h2>
+        <p>Переписка с покупателем или поддержкой: пузыри сообщений, время и поле ввода. Напишите что-нибудь — демо отвечает и отправляет ваши сообщения.</p>
+      </div>
+      <div class="a-demo">
+        <div class="a-card a-card--flat a-border a-p-5" style="max-width: 640px;">
+          <div class="a-demo-row a-gap-3 a-mb-5">
+            <span class="a-avatar a-avatar--grad">AU</span>
+            <div><div class="a-text-md a-font-semibold">Поддержка Aurora</div><div class="a-text-xs a-text-success a-demo-row a-gap-1"><span style="width:7px;height:7px;border-radius:50%;background:var(--a-success);display:inline-block"></span> онлайн, отвечает за 2 минуты</div></div>
+          </div>
+          <div class="a-chat" id="chatLog">
+            <div class="a-chat__row">
+              <span class="a-avatar a-avatar--sm a-avatar--grad">AU</span>
+              <div class="a-chat__bubble">Здравствуйте! Помочь выбрать наушники или оформить доставку?<span class="a-chat__time">12:01</span></div>
+            </div>
+            <div class="a-chat__row a-chat__row--me">
+              <span class="a-avatar a-avatar--sm a-avatar--blue">АК</span>
+              <div class="a-chat__bubble">Хочу Sound Pro к четвергу в Казань — успеет?<span class="a-chat__time">12:03</span></div>
+            </div>
+            <div class="a-chat__row">
+              <span class="a-avatar a-avatar--sm a-avatar--grad">AU</span>
+              <div class="a-chat__bubble">Да! Доставка экспресс-курьером — 16 декабря к 18:00, бесплатно от 10 000 ₽.<span class="a-chat__time">12:04</span></div>
+            </div>
+          </div>
+          <div class="a-chat__input">
+            <input class="a-input" id="chatInput" type="text" placeholder="Напишите сообщение…" aria-label="Сообщение">
+            <button class="a-btn a-btn--primary a-btn--icon" id="chatSend" aria-label="Отправить"><svg class="a-icon a-icon--sm"><use href="#i-send"/></svg></button>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-chat</b> __row (--me) __bubble __time __input · отправка — элемент с id <b>#chatSend</b> и поле <b>#chatInput</b></div>
+      </div>
+    </section>
+
+    <!-- 17 Графики и загрузка -->
+    <section class="a-section" id="charts">
+      <div class="a-section__head">
+        <span class="a-eyebrow">17 · Данные</span>
+        <h2>Графики и загрузка</h2>
+        <p>Лёгкий столбчатый график на чистом CSS для дашбордов и зона перетаскивания файлов — без единой библиотеки.</p>
+      </div>
+      <div class="a-grid a-grid-2 a-gap-4">
+        <div class="a-card">
+          <div class="a-card__header">
+            <div>
+              <div class="a-card__title">Продажи по дням</div>
+              <div class="a-card__sub">На этой неделе, тыс. ₽</div>
+            </div>
+            <span class="a-badge a-badge--success a-badge--dot">+12,4%</span>
+          </div>
+          <div class="a-card__body">
+            <div class="a-bars">
+              <div class="a-bars__col"><span class="a-bars__val">240</span><div class="a-bars__bar" style="--h: 55%" data-a-tooltip="Пн — 240 тыс. ₽"></div><span class="a-bars__label">Пн</span></div>
+              <div class="a-bars__col"><span class="a-bars__val">310</span><div class="a-bars__bar" style="--h: 70%" data-a-tooltip="Вт — 310 тыс. ₽"></div><span class="a-bars__label">Вт</span></div>
+              <div class="a-bars__col"><span class="a-bars__val">280</span><div class="a-bars__bar" style="--h: 64%" data-a-tooltip="Ср — 280 тыс. ₽"></div><span class="a-bars__label">Ср</span></div>
+              <div class="a-bars__col"><span class="a-bars__val">198</span><div class="a-bars__bar a-bars__bar--info" style="--h: 45%" data-a-tooltip="Чт — 198 тыс. ₽"></div><span class="a-bars__label">Чт</span></div>
+              <div class="a-bars__col"><span class="a-bars__val">436</span><div class="a-bars__bar a-bars__bar--accent" style="--h: 96%" data-a-tooltip="Пт — рекорд, 436 тыс. ₽"></div><span class="a-bars__label">Пт</span></div>
+              <div class="a-bars__col"><span class="a-bars__val">380</span><div class="a-bars__bar" style="--h: 84%" data-a-tooltip="Сб — 380 тыс. ₽"></div><span class="a-bars__label">Сб</span></div>
+              <div class="a-bars__col"><span class="a-bars__val">352</span><div class="a-bars__bar" style="--h: 78%" data-a-tooltip="Вс — 352 тыс. ₽"></div><span class="a-bars__label">Вс</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="a-demo a-demo-col a-gap-4">
+          <button class="a-dropzone" data-a-toast="info" data-a-toast-title="Загрузка файлов" data-a-toast-text="В реальном приложении здесь откроется проводник или дроп события.">
+            <span class="a-dropzone__icon"><svg class="a-icon"><use href="#i-upload"/></svg></span>
+            <span class="a-dropzone__title">Перетащите фото товара сюда</span>
+            <span class="a-dropzone__text">или <span class="a-link">выберите на устройстве</span> — до 10 файлов, JPG и PNG</span>
+          </button>
+          <div class="a-demo-col a-gap-2">
+            <div class="a-cart-item">
+              <div class="a-cart-item__img" style="background: var(--a-primary-soft); color: var(--a-primary-strong);"><svg class="a-icon"><use href="#i-image"/></svg></div>
+              <div class="a-min-w-0">
+                <div class="a-cart-item__name a-truncate">headphones-blue.jpg</div>
+                <div class="a-cart-item__meta">1,2 МБ · загружено</div>
+              </div>
+              <span class="a-badge a-badge--success a-badge--dot">Готово</span>
+              <button class="a-btn a-btn--ghost a-btn--icon a-btn--sm" aria-label="Удалить"><svg class="a-icon a-icon--sm"><use href="#i-x"/></svg></button>
+            </div>
+            <div>
+              <div class="a-demo-row a-justify-between a-text-sm a-mb-2"><span class="a-text-muted">keyboard-75.png — 3,4 МБ</span><span class="a-font-semibold a-tabular">68%</span></div>
+              <div class="a-progress a-progress--sm"><div class="a-progress__bar" style="--a-progress-value: 68%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="a-demo a-mt-4">
+        <div class="a-hint" style="margin-top: 0; border-top: none;"><b>.a-bars</b> __col __val __bar (--h, --accent/-info/-danger) __label · <b>.a-dropzone</b> __icon __title __text</div>
+      </div>
+    </section>
+
+    <!-- 11 Модальные окна -->
+    <section class="a-section" id="modal">
+      <div class="a-section__head">
+        <span class="a-eyebrow">18 · Оверлеи</span>
+        <h2>Модальные окна</h2>
+        <p>Диалог подтверждения и форма в окне: затемнение с блюром, закрытие по крестику, клику по фону и клавише Esc.</p>
+      </div>
+      <div class="a-demo">
+        <div class="a-demo-row">
+          <button class="a-btn a-btn--primary" data-a-modal-open="#m-invite"><svg class="a-icon a-icon--sm"><use href="#i-user-plus"/></svg> Пригласить участника</button>
+          <button class="a-btn a-btn--danger" data-a-modal-open="#m-delete"><svg class="a-icon a-icon--sm"><use href="#i-trash"/></svg> Удалить проект</button>
+        </div>
+        <div class="a-hint"><b>.a-modal</b> → __backdrop __dialog (-sm) __head __title __close __body __foot __icon · открытие — <b>[data-a-modal-open]</b>, закрытие — <b>[data-a-modal-close]</b></div>
+      </div>
+    </section>
+
+    <!-- 12 Выпадающие меню -->
+    <section class="a-section" id="dropdown">
+      <div class="a-section__head">
+        <span class="a-eyebrow">19 · Меню</span>
+        <h2>Выпадающие меню</h2>
+        <p>Меню действий с разделителями и опасным пунктом, выравнивание по левому или правому краю. Закрывается кликом вне меню.</p>
+      </div>
+      <div class="a-demo a-demo-row a-justify-between">
+        <div class="a-dropdown">
+          <button class="a-btn a-btn--outline">Действия <svg class="a-icon a-icon--sm"><use href="#i-chevron"/></svg></button>
+          <div class="a-dropdown__menu">
+            <div class="a-menu-header">Проект «Aurora»</div>
+            <button class="a-menu-item"><svg class="a-icon"><use href="#i-edit"/></svg> Переименовать</button>
+            <button class="a-menu-item"><svg class="a-icon"><use href="#i-copy"/></svg> Дублировать</button>
+            <button class="a-menu-item"><svg class="a-icon"><use href="#i-users"/></svg> Пригласить команду</button>
+            <div class="a-menu-divider"></div>
+            <button class="a-menu-item a-menu-item--danger"><svg class="a-icon"><use href="#i-trash"/></svg> Удалить проект</button>
+          </div>
+        </div>
+        <div class="a-dropdown">
+          <button class="a-btn a-btn--ghost a-btn--icon" aria-label="Меню пользователя">
+            <span class="a-avatar a-avatar--sm a-avatar--blue" style="position:static;">АК</span>
+          </button>
+          <div class="a-dropdown__menu a-dropdown__menu--right">
+            <button class="a-menu-item"><svg class="a-icon"><use href="#i-users"/></svg> Профиль</button>
+            <button class="a-menu-item"><svg class="a-icon"><use href="#i-settings"/></svg> Настройки</button>
+            <button class="a-menu-item"><svg class="a-icon"><use href="#i-star"/></svg> Избранное</button>
+            <div class="a-menu-divider"></div>
+            <button class="a-menu-item a-menu-item--danger"><svg class="a-icon"><use href="#i-logout"/></svg> Выйти</button>
+          </div>
+        </div>
+        <div class="a-hint" style="flex-basis:100%"><b>.a-dropdown</b> → <b>.a-dropdown__menu</b> (--right) · <b>.a-menu-item</b> (--danger) · .a-menu-header · .a-menu-divider · открытие — класс .is-open на .a-dropdown</div>
+      </div>
+    </section>
+
+    <!-- 13 Подсказки -->
+    <section class="a-section" id="tooltip">
+      <div class="a-section__head">
+        <span class="a-eyebrow">20 · Подсказки</span>
+        <h2>Тултипы</h2>
+        <p>Чистый CSS: текст берётся из атрибута <code class="a-code">data-a-tooltip</code>, позиция — сверху или снизу. Наведите курсор или сфокусируйте с клавиатуры.</p>
+      </div>
+      <div class="a-demo a-demo-row a-gap-6">
+        <button class="a-btn a-btn--outline" data-a-tooltip="Классический тултип сверху">Сверху</button>
+        <button class="a-btn a-btn--outline" data-a-tooltip="А это вариант снизу" data-a-tooltip-pos="bottom">Снизу</button>
+        <button class="a-btn a-btn--primary" data-a-tooltip="До 240 символов с переносом строк — подойдёт для пояснений">Длинная подсказка</button>
+        <span class="a-badge a-badge--info a-badge--dot" data-a-tooltip="Статус синхронизации" data-a-tooltip-pos="bottom" style="cursor: help;">Синхронизация</span>
+        <button class="a-btn a-btn--ghost a-btn--icon" data-a-tooltip="Справка по форме" aria-label="Справка"><svg class="a-icon a-icon--sm"><use href="#i-info"/></svg></button>
+        <div class="a-hint" style="flex-basis:100%"><b>data-a-tooltip</b>="текст" · позиция: <b>data-a-tooltip-pos="bottom"</b> (по умолчанию — сверху)</div>
+      </div>
+    </section>
+
+    <!-- 14 Тосты -->
+    <section class="a-section" id="toasts">
+      <div class="a-section__head">
+        <span class="a-eyebrow">21 · Уведомления</span>
+        <h2>Тосты</h2>
+        <p>Всплывающие уведомления в углу экрана: четыре типа, автозакрытие через 4 секунды, кнопка закрытия. Нажмите кнопку — тост появится прямо сейчас.</p>
+      </div>
+      <div class="a-demo">
+        <div class="a-demo-row">
+          <button class="a-btn a-btn--success" data-a-toast="success" data-a-toast-title="Готово" data-a-toast-text="Изменения сохранены и опубликованы.">Успешно</button>
+          <button class="a-btn a-btn--danger" data-a-toast="danger" data-a-toast-title="Ошибка" data-a-toast-text="Не удалось связаться с сервером. Код: ERR_018.">Ошибка</button>
+          <button class="a-btn a-btn--outline" data-a-toast="info" data-a-toast-title="Новое в документации" data-a-toast-text="Добавлен раздел про токены тёмной темы.">Инфо</button>
+          <button class="a-btn a-btn--outline" data-a-toast="warning" data-a-toast-title="Скоро истечёт" data-a-toast-text="Триал-период заканчивается через 3 дня.">Предупреждение</button>
+        </div>
+        <div class="a-hint">JS-хелпер: <b>aToast('success', 'Заголовок', 'Текст')</b> · декларативно: <b>data-a-toast</b> + data-a-toast-title / -text · контейнер <b>.a-toasts</b></div>
+      </div>
+    </section>
+
+    <!-- 15 Навигация -->
+    <section class="a-section" id="navdemo">
+      <div class="a-section__head">
+        <span class="a-eyebrow">22 · Маршруты</span>
+        <h2>Навигация</h2>
+        <p>Хлебные крошки и пагинация. Клик по номеру страницы делает её активной — демо интерактивное, как и шапка с боковым меню этой страницы.</p>
+      </div>
+      <div class="a-demo a-demo-col a-gap-6">
+        <div>
+          <div class="a-demo__label">Хлебные крошки</div>
+          <nav class="a-breadcrumbs" aria-label="Хлебные крошки">
+            <a href="#top">Главная</a><span class="a-breadcrumbs__sep">/</span>
+            <a href="#cards">Проекты</a><span class="a-breadcrumbs__sep">/</span>
+            <a href="#cards">Мобильный банк</a><span class="a-breadcrumbs__sep">/</span>
+            <span class="is-current">Дизайн-система</span>
+          </nav>
+        </div>
+        <div>
+          <div class="a-demo__label">Пагинация</div>
+          <div class="a-pagination">
+            <button class="a-page" aria-label="Назад">‹</button>
+            <button class="a-page">1</button>
+            <button class="a-page is-active">2</button>
+            <button class="a-page">3</button>
+            <button class="a-page is-disabled">…</button>
+            <button class="a-page">12</button>
+            <button class="a-page" aria-label="Вперёд">›</button>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-breadcrumbs</b> + __sep + .is-current · <b>.a-pagination</b> + <b>.a-page</b> (.is-active, .is-disabled)</div>
+      </div>
+    </section>
+
+    <!-- 16 Палитра -->
+    <section class="a-section" id="palette">
+      <div class="a-section__head">
+        <span class="a-eyebrow">23 · Основа</span>
+        <h2>Палитра токенов</h2>
+        <p>Каждый цвет — CSS-переменная в трёх ролях: базовый, мягкий фон и насыщенный текст. Переключите тему в шапке — палитра адаптируется сама.</p>
+      </div>
+      <div class="a-demo a-demo-col a-gap-6">
+        <div>
+          <div class="a-demo__label">Акценты</div>
+          <div class="a-swatches">
+            <div class="a-swatch"><div class="a-swatch__color" style="background:#2563eb"></div><div class="a-swatch__meta"><div class="a-swatch__name">primary</div><div class="a-swatch__hex">#2563eb</div></div></div>
+            <div class="a-swatch"><div class="a-swatch__color" style="background:#2563eb"></div><div class="a-swatch__meta"><div class="a-swatch__name">blue</div><div class="a-swatch__hex">#2563eb</div></div></div>
+            <div class="a-swatch"><div class="a-swatch__color" style="background:#0ea5e9"></div><div class="a-swatch__meta"><div class="a-swatch__name">info / sky</div><div class="a-swatch__hex">#0ea5e9</div></div></div>
+            <div class="a-swatch"><div class="a-swatch__color" style="background:#14b8a6"></div><div class="a-swatch__meta"><div class="a-swatch__name">teal</div><div class="a-swatch__hex">#14b8a6</div></div></div>
+            <div class="a-swatch"><div class="a-swatch__color" style="background:#ec4899"></div><div class="a-swatch__meta"><div class="a-swatch__name">pink</div><div class="a-swatch__hex">#ec4899</div></div></div>
+            <div class="a-swatch"><div class="a-swatch__color" style="background:#10b981"></div><div class="a-swatch__meta"><div class="a-swatch__name">success</div><div class="a-swatch__hex">#10b981</div></div></div>
+            <div class="a-swatch"><div class="a-swatch__color" style="background:#f59e0b"></div><div class="a-swatch__meta"><div class="a-swatch__name">warning</div><div class="a-swatch__hex">#f59e0b</div></div></div>
+            <div class="a-swatch"><div class="a-swatch__color" style="background:#ef4444"></div><div class="a-swatch__meta"><div class="a-swatch__name">danger</div><div class="a-swatch__hex">#ef4444</div></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="a-demo__label">Нейтральные</div>
+          <div class="a-swatches">
+            <div class="a-swatch"><div class="a-swatch__color" style="background:var(--a-bg); border-bottom:1px solid var(--a-border)"></div><div class="a-swatch__meta"><div class="a-swatch__name">bg</div><div class="a-swatch__hex">#f6f7fb</div></div></div>
+            <div class="a-swatch"><div class="a-swatch__color" style="background:var(--a-surface); border-bottom:1px solid var(--a-border)"></div><div class="a-swatch__meta"><div class="a-swatch__name">surface</div><div class="a-swatch__hex">#ffffff</div></div></div>
+            <div class="a-swatch"><div class="a-swatch__color" style="background:var(--a-surface-2)"></div><div class="a-swatch__meta"><div class="a-swatch__name">surface-2</div><div class="a-swatch__hex">#f1f3f9</div></div></div>
+            <div class="a-swatch"><div class="a-swatch__color" style="background:var(--a-border)"></div><div class="a-swatch__meta"><div class="a-swatch__name">border</div><div class="a-swatch__hex">#e5e8f0</div></div></div>
+            <div class="a-swatch"><div class="a-swatch__color" style="background:var(--a-text)"></div><div class="a-swatch__meta"><div class="a-swatch__name">text</div><div class="a-swatch__hex">#0f172a</div></div></div>
+            <div class="a-swatch"><div class="a-swatch__color" style="background:var(--a-text-muted)"></div><div class="a-swatch__meta"><div class="a-swatch__name">text-muted</div><div class="a-swatch__hex">#64748b</div></div></div>
+          </div>
+        </div>
+        <div class="a-hint">Токены: <b>--a-primary</b> / -soft / -strong / -ring · <b>--a-success -warning -danger -info -blue -teal -pink</b> (× -soft, × -strong) · нейтрали: <b>--a-bg -surface -surface-2 -border -text(-secondary/-muted/-faint)</b> · эффекты: <b>--a-radius-*</b>, <b>--a-shadow-*</b>, <b>--a-gradient</b></div>
+      </div>
+    </section>
+
+    <!-- 17 Утилиты -->
+    <section class="a-section" id="utilities">
+      <div class="a-section__head">
+        <span class="a-eyebrow">24 · Основа</span>
+        <h2>Утилиты</h2>
+        <p>Слой утилит в духе Tailwind: отступы, сетки, флекс, типографика, цвета и тени — более сотни классов с префиксом <code class="a-code">a-</code>, поверх которых собираются любые компоновки.</p>
+      </div>
+      <div class="a-demo a-demo-col a-gap-6">
+        <div class="a-grid a-grid-3 a-gap-4">
+          <div>
+            <div class="a-demo__label">Отступы и фон</div>
+            <div class="a-demo-col a-gap-2">
+              <div class="a-util-box a-p-3">.a-p-3</div>
+              <div class="a-util-box a-px-6 a-py-2">.a-px-6 .a-py-2</div>
+              <div class="a-util-box a-p-4 a-mt-2">.a-p-4 .a-mt-2</div>
+            </div>
+          </div>
+          <div>
+            <div class="a-demo__label">Сетки и флекс</div>
+            <div class="a-grid a-grid-3 a-gap-2 a-mb-2">
+              <div class="a-util-box a-py-4">1</div>
+              <div class="a-util-box a-py-4">2</div>
+              <div class="a-util-box a-py-4">3</div>
+            </div>
+            <div class="a-flex a-gap-2">
+              <div class="a-util-box a-py-4 a-flex-1">.a-flex-1</div>
+              <div class="a-util-box a-py-4 a-px-4">фикс</div>
+            </div>
+          </div>
+          <div>
+            <div class="a-demo__label">Типографика</div>
+            <div class="a-demo-col a-gap-1">
+              <span class="a-text-xs a-text-muted">.a-text-xs — 12px</span>
+              <span class="a-text-base">.a-text-base — 14px</span>
+              <span class="a-text-xl a-font-semibold">.a-text-xl .a-font-semibold</span>
+              <span class="a-text-2xl a-font-bold a-text-primary">.a-text-2xl .a-text-primary</span>
+            </div>
+          </div>
+        </div>
+        <hr class="a-divider">
+        <div class="a-card a-card--flat a-border a-p-5 a-max-w-lg">
+          <div class="a-flex a-items-center a-gap-4">
+            <span class="a-avatar a-avatar--grad">AU</span>
+            <div class="a-min-w-0">
+              <div class="a-text-md a-font-semibold a-truncate">Компоновка собрана только утилитами</div>
+              <div class="a-text-sm a-text-muted a-clamp-2">flex, items-center, gap-4, truncate и clamp-2 — вместе с компонентом .a-avatar и .a-card.</div>
+            </div>
+            <span class="a-badge a-badge--success a-badge--dot a-flex-none">Live</span>
+          </div>
+        </div>
+        <div class="a-hint"><b>Отступы</b>: a-p-0…8 a-px-* a-py-* a-m-* a-mt-* a-mb-* a-mx-auto (шаг 4px) · <b>Сетки</b>: .a-grid a-grid-2/3/4 a-grid-auto a-col-span-2 · <b>Флекс</b>: .a-flex a-flex-col a-flex-wrap a-items-* a-justify-* a-gap-0…12 · <b>Текст</b>: a-text-xs…5xl a-font-* a-text-{цвет} · <b>Прочее</b>: .a-rounded-* .a-shadow-* .a-border .a-truncate .a-clamp-2 .a-w-full .a-sr-only</div>
+      </div>
+    </section>
+
+    <!-- 18 Типографика -->
+    <section class="a-section" id="typography">
+      <div class="a-section__head">
+        <span class="a-eyebrow">25 · Основа</span>
+        <h2>Типографика и код</h2>
+        <p>Заголовки, ссылки, клавиши и моноширинные блоки — базовый типографический слой фреймворка.</p>
+      </div>
+      <div class="a-demo a-demo-col a-gap-6">
+        <div>
+          <h1 class="a-text-3xl a-font-extrabold a-tracking-wide">Заголовок H1 — 28px</h1>
+          <h2 class="a-text-2xl a-font-bold a-mt-3">Заголовок H2 — 22px</h2>
+          <h3 class="a-text-xl a-font-semibold a-mt-3">Заголовок H3 — 18px</h3>
+          <p class="a-text-md a-text-secondary a-leading-relaxed a-mt-3">Абзац основного текста: размер 15px, межстрочный интервал 1.6. Внутри живут <a class="a-link" href="#top">ссылки с подчёркиванием</a>, <span class="a-code">inline-код</span>, <span class="a-kbd">Ctrl</span> + <span class="a-kbd">K</span> и <b>полужирные акценты</b>.</p>
+        </div>
+        <div>
+          <div class="a-demo__label">Подключение фреймворка</div>
+          <div class="a-code-block">&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;!-- Aurora UI: один файл, ноль зависимостей --&gt;
+  &lt;link rel="stylesheet" href="aurora-ui.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button class="a-btn a-btn--primary"&gt;Привет, Aurora!&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+        </div>
+        <div>
+          <div class="a-demo__label">Свои токены</div>
+          <div class="a-code-block">:root {
+  --a-primary: #2563eb;              /* фирменный синий */
+  --a-gradient: linear-gradient(135deg, #2563eb, #7c3aed);
+  --a-radius-btn: 12px;              /* чуть более скруглённые кнопки */
+}</div>
+        </div>
+        <div class="a-hint"><b>.a-link</b> · <b>.a-code</b> · <b>.a-code-block</b> · <b>.a-kbd</b> · <b>.a-divider</b> · утилиты a-text-* / a-font-* / a-leading-*</div>
+      </div>
+    </section>
+
+    <section class="a-section" id="v4-platform" data-reveal>
+    <div class="a-section__head"><div><div class="a-eyebrow">AURORA UI 4.0</div><h2 class="a-section__title">Новая архитектура</h2><p class="a-section__desc">Модульные исходники, доступные интерактивные паттерны и расширяемые layout-примитивы.</p></div></div>
+    <div class="a-grid a-grid-auto-fit a-gap-4">
+      <article class="a-card a-p-5"><div class="a-card__title">Модульный CSS</div><p class="a-text-muted">Исходники разделены на токены, компоненты, утилиты и расширения. Готовый CSS собирается одной командой.</p><code>npm run build</code></article>
+      <article class="a-card a-p-5"><div class="a-card__title">Доступные паттерны</div><p class="a-text-muted">Управление фокусом в диалогах, клавиатурные вкладки, аккордеоны, copy-to-clipboard и раскрытие пароля.</p><code>data-a-accordion</code></article>
+      <article class="a-card a-p-5"><div class="a-card__title">Нативный API</div><p class="a-text-muted">Без runtime-фреймворков и внешних зависимостей. Прогрессивное улучшение поверх семантического HTML.</p><code>window.Aurora</code></article>
+    </div>
+  </section>
+
+  <section class="a-section" id="v41-data" data-reveal>
+    <div class="a-section__head"><div><div class="a-eyebrow">AURORA UI 4.1</div><h2 class="a-section__title">Компоненты для работы с данными</h2><p class="a-section__desc">Сортировка таблиц, быстрый поиск по строкам и сегментированное переключение представлений — без сторонних библиотек.</p></div></div>
+    <div class="a-card a-p-5 a-stack" style="--a-stack-gap:1rem">
+      <div class="a-data-toolbar"><label class="a-stack" style="--a-stack-gap:.3rem"><span class="a-text-sm a-font-semibold">Найти пользователя</span><input class="a-data-search" type="search" placeholder="Имя или роль…" data-a-table-filter="#a41-users" data-a-table-count="#a41-count" data-a-table-empty="#a41-empty"></label><span class="a-data-count" id="a41-count" aria-live="polite"></span></div>
+      <div class="a-table-wrap"><table class="a-table" id="a41-users" data-a-sortable><thead><tr><th data-a-sort-key="name"><button type="button">Пользователь</button></th><th data-a-sort-key="role"><button type="button">Роль</button></th><th data-a-sort-key="projects"><button type="button">Проекты</button></th></tr></thead><tbody><tr><td>Анна Смирнова</td><td>Дизайнер</td><td data-sort-value="12">12</td></tr><tr><td>Иван Петров</td><td>Разработчик</td><td data-sort-value="8">8</td></tr><tr><td>Мария Волкова</td><td>Менеджер</td><td data-sort-value="15">15</td></tr></tbody></table></div>
+      <p class="a-data-empty" id="a41-empty" hidden>По вашему запросу ничего не найдено.</p>
+      <div class="a-segmented" data-a-segmented data-a-segment-scope="#a41-panels"><button class="a-segmented__item" type="button" data-a-segment="summary" aria-pressed="true">Сводка</button><button class="a-segmented__item" type="button" data-a-segment="details" aria-pressed="false">Детали</button></div>
+      <div id="a41-panels"><div class="a-callout a-callout--success" data-a-segment-panel="summary">Новые data-компоненты работают поверх обычного HTML и не требуют фреймворка.</div><div class="a-callout" data-a-segment-panel="details" hidden>Фильтр работает по уже отрисованным строкам; сортировка поддерживает числовые и текстовые значения.</div></div>
+    </div>
+  </section>
+
+  <footer class="a-footer">
+      <span><b class="a-text-secondary">Aurora UI v5.3</b> — демонстрация дизайн-системы с компонентами для работы с данными, адаптивными паттернами и доступными взаимодействиями.</span>
+      <a class="a-btn a-btn--ghost a-btn--sm" href="#top">Наверх ↑</a>
+    </footer>
+
+  </main>
+</div>
+
+<!-- Модальные окна -->
+<div class="a-modal" id="m-invite" role="dialog" aria-modal="true" aria-labelledby="m-invite-t">
+  <div class="a-modal__backdrop" data-a-modal-close></div>
+  <div class="a-modal__dialog">
+    <div class="a-modal__head">
+      <h3 class="a-modal__title" id="m-invite-t">Пригласить участника</h3>
+      <button class="a-modal__close" data-a-modal-close aria-label="Закрыть"><svg class="a-icon a-icon--sm"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="a-modal__body">
+      <div class="a-field">
+        <label class="a-label a-label--req" for="m-email">Email</label>
+        <input class="a-input" id="m-email" type="email" placeholder="colleague@company.ru">
+      </div>
+      <div class="a-field">
+        <label class="a-label" for="m-role">Роль</label>
+        <select class="a-select" id="m-role">
+          <option>Наблюдатель</option>
+          <option selected>Редактор</option>
+          <option>Администратор</option>
+        </select>
+        <span class="a-field__msg">Редактор может менять компоненты, но не токены темы.</span>
+      </div>
+    </div>
+    <div class="a-modal__foot">
+      <button class="a-btn a-btn--ghost" data-a-modal-close>Отмена</button>
+      <button class="a-btn a-btn--primary" data-a-modal-close data-a-toast="success" data-a-toast-title="Приглашение отправлено" data-a-toast-text="Участник получит письмо со ссылкой в проект.">Отправить</button>
+    </div>
+  </div>
+</div>
+
+<div class="a-modal" id="m-delete" role="dialog" aria-modal="true" aria-labelledby="m-delete-t">
+  <div class="a-modal__backdrop" data-a-modal-close></div>
+  <div class="a-modal__dialog a-modal--sm">
+    <div class="a-modal__body a-pt-6">
+      <div class="a-modal__icon"><svg class="a-icon a-icon--lg"><use href="#i-trash"/></svg></div>
+      <h3 class="a-modal__title" id="m-delete-t">Удалить проект «Aurora»?</h3>
+      <p class="a-mt-2">Проект и все 64 компонента будут удалены безвозвратно. История версий сохранится 30 дней.</p>
+    </div>
+    <div class="a-modal__foot">
+      <button class="a-btn a-btn--outline" data-a-modal-close>Оставить</button>
+      <button class="a-btn a-btn--danger" data-a-modal-close data-a-toast="danger" data-a-toast-title="Проект удалён" data-a-toast-text="«Aurora» перемещён в архив на 30 дней.">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Контейнер тостов -->
+<div class="a-toasts" aria-live="polite"></div>
+
+    <!-- 26 Команда -->
+    <section class="a-section" id="team">
+      <div class="a-section__head">
+        <span class="a-eyebrow">26 · Люди</span>
+        <h2>Карточки сотрудников</h2>
+        <p>Четыре шаблона команды: фото с социальными кнопками при наведении, карточка-оверлей, центрированный профиль и компактная строка. Фото — встроенная SVG-графика; подставьте <b>&lt;img&gt;</b> вместо неё, и все эффекты сохранятся.</p>
+      </div>
+
+      <div class="a-grid a-grid-auto a-gap-4">
+        <div class="a-team">
+          <div class="a-team__media">
+            <img src="assets/creative-team.webp" alt="Команда Aurora UI обсуждает интерфейс" loading="lazy" decoding="async">
+            <div class="a-team__socials">
+              <button class="a-btn a-btn--glass a-btn--icon a-btn--sm" data-a-tooltip="Написать" aria-label="Почта"><svg class="a-icon a-icon--sm"><use href="#i-mail"/></svg></button>
+              <button class="a-btn a-btn--glass a-btn--icon a-btn--sm" data-a-tooltip="В мессенджер" aria-label="Мессенджер"><svg class="a-icon a-icon--sm"><use href="#i-send"/></svg></button>
+              <button class="a-btn a-btn--glass a-btn--icon a-btn--sm" data-a-tooltip="Сайт" aria-label="Сайт"><svg class="a-icon a-icon--sm"><use href="#i-globe"/></svg></button>
+            </div>
+          </div>
+          <div class="a-team__body">
+            <div class="a-team__name">Ольга Морозова</div>
+            <div class="a-team__role">Арт-директор</div>
+            <p class="a-team__bio">Собрала дизайн-систему Aurora и цветовые токены. Отвечает за визуальный язык и иллюстрации.</p>
+            <div class="a-team__tags">
+              <span class="a-amenity">Дизайн-системы</span>
+              <span class="a-amenity">Figma</span>
+              <span class="a-amenity">Брендинг</span>
+            </div>
+          </div>
+        </div>
+        <div class="a-team a-team--overlay">
+          <div class="a-team__media" style="aspect-ratio: auto; flex: 1; min-height: 300px;">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Портрет Марка Ветрова">
+              <defs><linearGradient id="tp2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0c2d6b"/></linearGradient></defs>
+              <rect width="400" height="300" fill="url(#tp2)"/>
+              <circle cx="80" cy="60" r="100" fill="rgba(255,255,255,.07)"/>
+              <path d="M200 96c-30 0-50 24-50 56 0 6-12 6-12 16s8 14 16 16c8 26 24 42 46 42s38-16 46-42c8-2 16-6 16-16s-12-10-12-16c0-32-20-56-50-56Z" fill="rgba(255,255,255,.22)"/>
+              <circle cx="200" cy="150" r="42" fill="rgba(255,255,255,.85)"/>
+              <path d="M200 200c-58 0-98 34-98 100h196c0-66-40-100-98-100Z" fill="rgba(255,255,255,.85)"/>
+            </svg>
+            <div class="a-team__socials">
+              <button class="a-btn a-btn--glass a-btn--icon a-btn--sm" data-a-tooltip="Написать" aria-label="Почта"><svg class="a-icon a-icon--sm"><use href="#i-mail"/></svg></button>
+              <button class="a-btn a-btn--glass a-btn--icon a-btn--sm" data-a-tooltip="Профиль" aria-label="Профиль"><svg class="a-icon a-icon--sm"><use href="#i-globe"/></svg></button>
+            </div>
+            <div class="a-team__body">
+              <div class="a-team__name">Команда Aurora</div>
+              <div class="a-team__role">Дизайн · Разработка · QA</div>
+              <p class="a-team__bio">Междисциплинарная команда создаёт доступные, быстрые и выразительные интерфейсы.</p>
+              <div class="a-team__tags">
+                <span class="a-amenity">Go</span>
+                <span class="a-amenity">PostgreSQL</span>
+                <span class="a-amenity">Kubernetes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="a-team a-team--center">
+          <div class="a-team__body">
+            <span class="a-avatar a-avatar--xl a-avatar--grad a-mb-2">ДС</span>
+            <div class="a-team__name">Дмитрий Соколов</div>
+            <div class="a-team__role">Frontend-разработчик</div>
+            <p class="a-team__bio">Верстает сложные интерфейсы без единой библиотеки. Автор этого самого фреймворка.</p>
+            <div class="a-team__tags">
+              <span class="a-amenity">CSS</span>
+              <span class="a-amenity">Доступность</span>
+            </div>
+            <div class="a-team__stats">
+              <div><div class="a-team__num">24</div><div class="a-team__lbl">проекта</div></div>
+              <div><div class="a-team__num">6 лет</div><div class="a-team__lbl">в команде</div></div>
+              <div><div class="a-team__num">98%</div><div class="a-team__lbl">дедлайнов</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="a-team a-team--row a-justify-center">
+          <span class="a-avatar a-avatar--xl a-avatar--teal">АК</span>
+          <div class="a-team__body">
+            <div class="a-team__name">Анна Ким</div>
+            <div class="a-team__role">QA-инженер</div>
+            <p class="a-team__bio a-mb-3">Ловит баги до релиза: автотесты, чек-листы, нагрузка.</p>
+            <div class="a-demo-row a-gap-2">
+              <button class="a-btn a-btn--outline a-btn--sm"><svg class="a-icon a-icon--sm"><use href="#i-mail"/></svg> Написать</button>
+              <button class="a-btn a-btn--ghost a-btn--icon a-btn--sm" data-a-tooltip="Чат" aria-label="Чат"><svg class="a-icon a-icon--sm"><use href="#i-message"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="a-demo a-mt-4">
+        <div class="a-hint" style="margin-top: 0; border-top: none;"><b>.a-team</b> __media __socials __name __role __bio __tags __stats/__num/__lbl · варианты: <b>.a-team--overlay</b> (текст на фото), <b>.a-team--center</b>, <b>.a-team--row</b> · кнопки на фото — <b>.a-btn--glass</b></div>
+      </div>
+    </section>
+
+    <!-- 27 Оценки -->
+    <section class="a-section" id="ratings">
+      <div class="a-section__head">
+        <span class="a-eyebrow">27 · Рейтинг</span>
+        <h2>Оценки и рейтинги</h2>
+        <p>Сводка отзывов с гистограммой, интерактивный ввод звёзд и цветные пили рейтинга — всё, что нужно странице товара, отеля или профиля исполнителя.</p>
+      </div>
+      <div class="a-demo a-demo-col a-gap-5">
+        <div class="a-rate-summary">
+          <div class="a-rate-summary__left">
+            <div class="a-rate-summary__score">4,8</div>
+            <span class="a-stars a-stars--lg"><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg><svg class="a-icon"><use href="#i-star"/></svg></span>
+            <div class="a-rate-summary__hint">на основе 761 отзыва за год</div>
+          </div>
+          <div class="a-rate-summary__rows">
+            <div class="a-rate-summary__row"><svg class="a-icon"><use href="#i-star"/></svg><span>5</span><div class="a-rate-summary__track"><span class="a-rate-summary__fill" style="--w: 78%"></span></div><b class="a-rate-summary__pct">78%</b></div>
+            <div class="a-rate-summary__row"><svg class="a-icon"><use href="#i-star"/></svg><span>4</span><div class="a-rate-summary__track"><span class="a-rate-summary__fill" style="--w: 15%"></span></div><b class="a-rate-summary__pct">15%</b></div>
+            <div class="a-rate-summary__row"><svg class="a-icon"><use href="#i-star"/></svg><span>3</span><div class="a-rate-summary__track"><span class="a-rate-summary__fill" style="--w: 4%"></span></div><b class="a-rate-summary__pct">4%</b></div>
+            <div class="a-rate-summary__row"><svg class="a-icon"><use href="#i-star"/></svg><span>2</span><div class="a-rate-summary__track"><span class="a-rate-summary__fill" style="--w: 2%"></span></div><b class="a-rate-summary__pct">2%</b></div>
+            <div class="a-rate-summary__row"><svg class="a-icon"><use href="#i-star"/></svg><span>1</span><div class="a-rate-summary__track"><span class="a-rate-summary__fill" style="--w: 1%"></span></div><b class="a-rate-summary__pct">1%</b></div>
+          </div>
+        </div>
+        <div class="a-grid a-grid-2 a-gap-4 a-items-start">
+          <div class="a-demo">
+            <div class="a-demo__label">Интерактивный рейтинг — попробуйте сами</div>
+            <div class="a-rate-input a-rate-input--lg" data-rate-value="4">
+              <button class="a-rate-input__star" aria-label="1 звезда"><svg class="a-icon"><use href="#i-star"/></svg></button>
+              <button class="a-rate-input__star" aria-label="2 звезды"><svg class="a-icon"><use href="#i-star"/></svg></button>
+              <button class="a-rate-input__star" aria-label="3 звезды"><svg class="a-icon"><use href="#i-star"/></svg></button>
+              <button class="a-rate-input__star" aria-label="4 звезды"><svg class="a-icon"><use href="#i-star"/></svg></button>
+              <button class="a-rate-input__star" aria-label="5 звёзд"><svg class="a-icon"><use href="#i-star"/></svg></button>
+              <span class="a-rate-input__value">4 / 5</span>
+            </div>
+          </div>
+          <div class="a-demo">
+            <div class="a-demo__label">Пили рейтинга — цвет по значению</div>
+            <div class="a-demo-row a-gap-3 a-flex-wrap">
+              <span class="a-rate-pill a-rate-pill--high"><svg class="a-icon"><use href="#i-star"/></svg>9,8 <span class="a-rate-pill__cap">превосходно</span></span>
+              <span class="a-rate-pill a-rate-pill--mid"><svg class="a-icon"><use href="#i-star"/></svg>7,4 <span class="a-rate-pill__cap">хорошо</span></span>
+              <span class="a-rate-pill a-rate-pill--low"><svg class="a-icon"><use href="#i-star"/></svg>5,1 <span class="a-rate-pill__cap">ниже среднего</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-rate-summary</b> __score __hint __rows __row __track __fill(--w) __pct · <b>.a-rate-input</b> (--lg) __star(.is-on) __value · <b>.a-rate-pill</b> (--high --mid --low) __cap</div>
+      </div>
+    </section>
+
+    <!-- 28 Медиа -->
+    <section class="a-section" id="media">
+      <div class="a-section__head">
+        <span class="a-eyebrow">28 · Медиа</span>
+        <h2>Изображения</h2>
+        <p>Рамки с зумом при наведении, подписи, пропорции 16:9 / 4:3 / 1:1 и карточка с текстом поверх фото. Реальные оптимизированные WebP-фотографии включены в пакет; используйте обычные <b>&lt;img&gt;</b> с lazy-loading.</p>
+      </div>
+      <div class="a-grid a-grid-2 a-gap-4 a-mb-5">
+        <div class="a-img-overlay a-frame--zoom">
+          <img class="a-img" src="assets/coastal-suite.webp" alt="Светлый номер с панорамным видом на море" loading="lazy" decoding="async">
+          <div class="a-img-overlay__content">
+            <div class="a-img-overlay__title">Панорамный номер у моря</div>
+            <p class="a-img-overlay__text">Тихий интерьер, естественный свет и вид на побережье.</p>
+          </div>
+        </div>
+        <figure class="a-figure">
+          <div class="a-frame a-frame--zoom a-aspect--169">
+            <img class="a-img" src="assets/cafe-breakfast.webp" alt="Завтрак в современной кофейне" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="a-figure__cap"><svg class="a-icon"><use href="#i-pin"/></svg> Завтрак в Aurora Café — утреннее меню</figcaption>
+        </figure>
+      </div>
+      <div class="a-grid a-grid-auto a-gap-4">
+        <div class="a-aspect a-aspect--43 a-frame--zoom">
+          <img class="a-img" src="assets/beauty-still-life.webp" alt="Минималистичная предметная фотография косметики" loading="lazy" decoding="async">
+        </div>
+        <div class="a-aspect a-aspect--11 a-frame--zoom">
+          <img class="a-img" src="assets/creative-team.webp" alt="Команда дизайнеров за совместной работой" loading="lazy" decoding="async">
+        </div>
+        <div class="a-aspect a-aspect--34 a-frame--zoom">
+          <img class="a-img" src="assets/coastal-suite.webp" alt="Интерьер отеля у моря" loading="lazy" decoding="async">
+        </div>
+        <div class="a-demo a-demo-col a-gap-3 a-justify-center">
+          <div class="a-demo__label">Фото-аватар (a-avatar--img)</div>
+          <div class="a-demo-row a-gap-3">
+            <span class="a-avatar a-avatar--lg a-avatar--img">
+              <img src="assets/portrait-editor-1.webp" alt="Портрет участника команды 1" loading="lazy" decoding="async">
+            </span>
+            <span class="a-avatar a-avatar--lg a-avatar--img">
+              <img src="assets/portrait-editor-2.webp" alt="Портрет участника команды 2" loading="lazy" decoding="async">
+            </span>
+            <span class="a-avatar a-avatar--lg a-avatar--img">
+              <img src="assets/portrait-editor-3.webp" alt="Портрет участника команды 3" loading="lazy" decoding="async">
+            </span>
+          </div>
+          <div class="a-hint" style="margin-top: 0; border-top: none;"><b>.a-img</b> (--lg --cover) · <b>.a-frame--zoom</b> (зум по ховеру) · <b>.a-aspect</b> (--169 --43 --11 --34) · <b>.a-figure__cap</b> · <b>.a-img-overlay</b> __title __text · <b>.a-avatar--img</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 29 Анимации -->
+    <section class="a-section" id="animations">
+      <div class="a-section__head">
+        <span class="a-eyebrow">29 · Движение</span>
+        <h2>Анимации</h2>
+        <p>Библиотека анимаций на чистом CSS: входы, внимание, загрузка и появление при прокрутке. Кнопка «Повторить» переигрывает эффект. Для людей с <b>prefers-reduced-motion</b> анимации отключаются автоматически.</p>
+      </div>
+      <div class="a-grid a-grid-auto a-gap-4 a-mb-5">
+        <div class="a-card" data-anim-box style="text-align: center;">
+          <div class="a-card__body a-demo-col a-gap-2 a-items-center">
+            <svg class="a-icon a-icon-xl a-text-blue a-anim-fade-up"><use href="#i-zap"/></svg>
+            <b class="a-text-sm">a-anim-fade-up</b>
+            <button class="a-btn a-btn--ghost a-btn--sm" data-anim-replay>Повторить</button>
+          </div>
+        </div>
+        <div class="a-card" data-anim-box style="text-align: center;">
+          <div class="a-card__body a-demo-col a-gap-2 a-items-center">
+            <svg class="a-icon a-icon-xl a-text-danger a-anim-bounce"><use href="#i-heart"/></svg>
+            <b class="a-text-sm">a-anim-bounce</b>
+            <button class="a-btn a-btn--ghost a-btn--sm" data-anim-replay>Повторить</button>
+          </div>
+        </div>
+        <div class="a-card" data-anim-box style="text-align: center;">
+          <div class="a-card__body a-demo-col a-gap-2 a-items-center">
+            <svg class="a-icon a-icon-xl a-text-info a-anim-zoom"><use href="#i-layers"/></svg>
+            <b class="a-text-sm">a-anim-zoom</b>
+            <button class="a-btn a-btn--ghost a-btn--sm" data-anim-replay>Повторить</button>
+          </div>
+        </div>
+        <div class="a-card" data-anim-box style="text-align: center;">
+          <div class="a-card__body a-demo-col a-gap-2 a-items-center">
+            <svg class="a-icon a-icon-xl a-text-success a-anim-slide-left"><use href="#i-arrow"/></svg>
+            <b class="a-text-sm">a-anim-slide-left</b>
+            <button class="a-btn a-btn--ghost a-btn--sm" data-anim-replay>Повторить</button>
+          </div>
+        </div>
+        <div class="a-card" data-anim-box style="text-align: center;">
+          <div class="a-card__body a-demo-col a-gap-2 a-items-center">
+            <svg class="a-icon a-icon-xl a-text-warning a-anim-flip"><use href="#i-star"/></svg>
+            <b class="a-text-sm">a-anim-flip</b>
+            <button class="a-btn a-btn--ghost a-btn--sm" data-anim-replay>Повторить</button>
+          </div>
+        </div>
+        <div class="a-card" data-anim-box style="text-align: center;">
+          <div class="a-card__body a-demo-col a-gap-2 a-items-center">
+            <svg class="a-icon a-icon-xl a-text-warning a-anim-shake"><use href="#i-warn"/></svg>
+            <b class="a-text-sm">a-anim-shake</b>
+            <button class="a-btn a-btn--ghost a-btn--sm" data-anim-replay>Повторить</button>
+          </div>
+        </div>
+        <div class="a-card" data-anim-box style="text-align: center;">
+          <div class="a-card__body a-demo-col a-gap-2 a-items-center">
+            <svg class="a-icon a-icon-xl a-text-blue a-anim-pulse"><use href="#i-target"/></svg>
+            <b class="a-text-sm">a-anim-pulse</b>
+            <button class="a-btn a-btn--ghost a-btn--sm" data-anim-replay>Повторить</button>
+          </div>
+        </div>
+        <div class="a-card" data-anim-box style="text-align: center;">
+          <div class="a-card__body a-demo-col a-gap-2 a-items-center">
+            <svg class="a-icon a-icon-xl a-text-info a-anim-float"><use href="#i-send"/></svg>
+            <b class="a-text-sm">a-anim-float</b>
+            <button class="a-btn a-btn--ghost a-btn--sm" data-anim-replay>Повторить</button>
+          </div>
+        </div>
+        <div class="a-card" data-anim-box style="text-align: center;">
+          <div class="a-card__body a-demo-col a-gap-2 a-items-center">
+            <svg class="a-icon a-icon-xl a-text-muted a-anim-spin-slow"><use href="#i-settings"/></svg>
+            <b class="a-text-sm">a-anim-spin-slow</b>
+            <button class="a-btn a-btn--ghost a-btn--sm" data-anim-replay>Повторить</button>
+          </div>
+        </div>
+        <div class="a-card" data-anim-box style="text-align: center;">
+          <div class="a-card__body a-demo-col a-gap-2 a-items-center">
+            <svg class="a-icon a-icon-xl a-text-danger a-anim-heartbeat"><use href="#i-heart"/></svg>
+            <b class="a-text-sm">a-anim-heartbeat</b>
+            <button class="a-btn a-btn--ghost a-btn--sm" data-anim-replay>Повторить</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-demo a-demo-col a-gap-5">
+        <div>
+          <div class="a-demo__label">Появление при прокрутке (data-reveal)</div>
+          <div class="a-grid a-grid-3 a-gap-4">
+            <div class="a-card" data-reveal><div class="a-card__body"><b>Снизу вверх</b><div class="a-text-sm a-text-muted">data-reveal</div></div></div>
+            <div class="a-card" data-reveal="left"><div class="a-card__body"><b>Слева</b><div class="a-text-sm a-text-muted">data-reveal="left"</div></div></div>
+            <div class="a-card" data-reveal="zoom"><div class="a-card__body"><b>С масштабом</b><div class="a-text-sm a-text-muted">data-reveal="zoom"</div></div></div>
+          </div>
+        </div>
+        <div class="a-grid a-grid-2 a-gap-4">
+          <div>
+            <div class="a-demo__label">Скелетон-загрузка</div>
+            <div class="a-card">
+              <div class="a-card__body a-demo-col a-gap-2">
+                <div class="a-skeleton a-skeleton--media a-w-full"></div>
+                <div class="a-skeleton a-skeleton--title a-w-2-3"></div>
+                <div class="a-skeleton a-skeleton--text a-w-full"></div>
+                <div class="a-skeleton a-skeleton--text a-w-1-2"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="a-demo__label">Бегущая строка (пауза по ховеру)</div>
+            <div class="a-marquee a-card" style="padding: 14px 0;">
+              <div class="a-marquee__track">
+                <span class="a-amenity">838 классов</span>
+                <span class="a-amenity">30 разделов</span>
+                <span class="a-amenity">0 зависимостей</span>
+                <span class="a-amenity">2 темы</span>
+                <span class="a-amenity">sm: и md: префиксы</span>
+                <span class="a-amenity">CSS-переменные</span>
+                <span class="a-amenity">prefers-reduced-motion</span>
+                <span class="a-amenity">Тёмная тема из коробки</span>
+                <span class="a-amenity">838 классов</span>
+                <span class="a-amenity">30 разделов</span>
+                <span class="a-amenity">0 зависимостей</span>
+                <span class="a-amenity">2 темы</span>
+                <span class="a-amenity">sm: и md: префиксы</span>
+                <span class="a-amenity">CSS-переменные</span>
+                <span class="a-amenity">prefers-reduced-motion</span>
+                <span class="a-amenity">Тёмная тема из коробки</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="a-hint"><b>.a-anim-*</b> (fade-up, fade-down, fade-in, zoom, bounce, slide-left/right, flip, shake, pulse, float, heartbeat, spin-slow) + <b>.a-anim-delay-1..5</b>, .a-anim-slow · <b>[data-reveal]</b> (+ .is-revealed, нужен класс a-js на html) · <b>.a-skeleton</b> (--text --title --circle --media) · <b>.a-marquee</b> __track</div>
+      </div>
+    </section>
+
+    <!-- 30 Стиль и эффекты -->
+    <section class="a-section" id="effects">
+      <div class="a-section__head">
+        <span class="a-eyebrow">30 · Стиль</span>
+        <h2>Эффекты и ховеры</h2>
+        <p>Стекло с блюром, градиентные рамки и текст, свечение, повороты и ховер-утилиты — финальный штрих для выразительных интерфейсов.</p>
+      </div>
+      <div class="a-demo a-demo-col a-gap-5">
+        <div class="a-glass-stage" style="min-height: 200px;">
+          <div class="a-glass a-p-5 a-max-w-md">
+            <div class="a-text-lg a-font-bold">a-glass — матовое стекло</div>
+            <p class="a-text-sm a-mt-2" style="color: var(--a-text-secondary);">Backdrop-blur поверх любого фона. Работает в светлой и тёмной теме.</p>
+          </div>
+        </div>
+        <div class="a-grid a-grid-3 a-gap-4">
+          <div class="a-gradient-border a-p-5">
+            <b class="a-gradient-text a-text-xl">Градиентный текст</b>
+            <p class="a-text-sm a-text-muted a-mt-2">Класс a-gradient-text красит текст в градиент бренда.</p>
+          </div>
+          <div class="a-card a-card--flat a-border a-p-5 a-glow">
+            <b class="a-text-xl">a-glow</b>
+            <p class="a-text-sm a-text-muted a-mt-2">Синее свечение для акцентных блоков и героев.</p>
+          </div>
+          <div class="a-card a-hover-glow a-hover-lift a-p-5" style="cursor: pointer;">
+            <b class="a-text-xl">Ховер-утилиты</b>
+            <p class="a-text-sm a-text-muted a-mt-2">Наведите: a-hover-glow + a-hover-lift.</p>
+          </div>
+        </div>
+        <div class="a-demo-row a-gap-4 a-flex-wrap a-items-center a-justify-center" style="padding: 10px 0;">
+          <span class="a-avatar a-avatar--xl a-avatar--blue a-hover-grow a-pointer">R3</span>
+          <span class="a-avatar a-avatar--xl a-avatar--teal a-rotate-6">6°</span>
+          <span class="a-avatar a-avatar--xl a-avatar--pink a-rotate-n6">−6°</span>
+          <span class="a-avatar a-avatar--xl a-avatar--amber a-hover-grow a-pointer a-rotate-12">12°</span>
+          <svg class="a-icon a-icon-xl a-text-blue a-flip-x"><use href="#i-arrow"/></svg>
+          <svg class="a-icon a-icon-xl a-text-success"><use href="#i-arrow"/></svg>
+        </div>
+        <div class="a-hint"><b>.a-glass</b> · <b>.a-gradient-text</b> · <b>.a-gradient-border</b> · <b>.a-glow</b> · ховер: <b>.a-hover-lift -grow -glow -shadow -ring -underline -primary</b> · трансформы: <b>.a-rotate-3/-6/6/12</b>, <b>.a-flip-x</b>, <b>.a-scale-105</b>, <b>.a-blur</b></div>
+      </div>
+    </section>
+
+<script src="aurora-ui.js" defer></script>
+</body>
+</html>

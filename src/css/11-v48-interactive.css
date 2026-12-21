@@ -1,0 +1,23 @@
+/* Aurora UI 4.8 — interactive component and API authoring controls. */
+.a48-platform-title{margin:14px 0 7px;font-size:11px;font-weight:850;color:var(--a-text)}
+.a48-api-editor,.a48-schema-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.55fr);gap:8px;align-items:end;margin-top:8px}
+.a48-api-editor label,.a48-schema-editor{font-size:10px;font-weight:700;color:var(--a-text-muted)}
+.a48-api-editor input,.a48-api-editor select,.a48-api-editor textarea,.a48-schema-editor textarea{display:block;width:100%;min-width:0;margin-top:4px;padding:8px;border:1px solid var(--a-border);border-radius:8px;background:var(--a-bg);color:var(--a-text);font:11px/1.45 inherit}
+.a48-api-editor [data-a48-api-url],.a48-api-body,.a48-api-actions,.a48-api-editor small{grid-column:1/-1}
+.a48-api-body textarea,.a48-schema-editor textarea{font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}
+.a48-api-actions{display:flex;flex-wrap:wrap;gap:7px}
+.a48-api-actions button,.a48-schema-editor button{padding:8px 11px;border:1px solid var(--a-border);border-radius:8px;background:var(--a-bg);color:var(--a-text);font-size:10px;font-weight:800;cursor:pointer}
+.a48-api-actions button:hover,.a48-schema-editor button:hover{border-color:var(--a-primary)}
+.a48-api-editor small,.a48-schema-editor small{grid-column:1/-1;color:var(--a-text-muted);font-size:9px;line-height:1.5}
+.a48-schema-editor{grid-template-columns:1fr;margin-top:12px;padding-top:10px;border-top:1px solid var(--a-border)}
+.a48-schema-editor b{font-size:11px;color:var(--a-text)}
+.a48-schema-editor textarea{min-height:90px}
+.a48-schema-editor button{justify-self:start}
+.a42-add-component[data-a48-add]{border-color:rgba(53,109,243,.22)}
+.aurora-form,.aurora-repeat,.aurora-dynamic-table,.aurora-tabs,.aurora-modal-demo{display:grid;gap:12px;padding:18px;border:1px solid var(--a-border,#e5eaf2);border-radius:var(--a-radius-lg,14px);background:var(--a-surface,#fff)}
+.aurora-form label{display:grid;gap:5px;font-size:13px}.aurora-form input{width:100%;padding:10px 12px;border:1px solid var(--a-border,#dce3ee);border-radius:8px;background:var(--a-bg,#fff);color:var(--a-text,#17233b)}
+.aurora-repeat-items{display:grid;gap:10px}.aurora-repeat-items article{padding:12px;border:1px solid var(--a-border,#e5eaf2);border-radius:10px}
+.aurora-dynamic-table table{width:100%;border-collapse:collapse}.aurora-dynamic-table th,.aurora-dynamic-table td{padding:10px;border-bottom:1px solid var(--a-border,#e5eaf2);text-align:left}
+.aurora-tabs [role=tablist]{display:flex;gap:8px;flex-wrap:wrap}.aurora-tabs [role=tab]{padding:8px 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:inherit;cursor:pointer}.aurora-tabs [role=tab][aria-selected=true]{border-color:var(--a-primary);font-weight:800}
+.aurora-modal-demo dialog{max-width:min(520px,calc(100% - 32px));border:0;border-radius:16px;padding:24px;color:var(--a-text,#17233b);box-shadow:0 20px 70px #14213d44}.aurora-modal-demo dialog::backdrop{background:#10182888}
+@media(max-width:560px){.a48-api-editor{grid-template-columns:1fr}.a48-api-editor>*{grid-column:1/-1}.a48-api-actions{display:grid;grid-template-columns:1fr}.a48-api-actions button{width:100%}}

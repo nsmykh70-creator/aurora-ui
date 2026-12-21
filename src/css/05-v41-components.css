@@ -1,0 +1,28 @@
+/* Aurora UI 4.1 — data interaction, segmented controls and status patterns */
+:root {
+  --a-z-dropdown: 900;
+  --a-z-sticky: 20;
+  --a-ring-width: 3px;
+}
+.a-segmented { display:inline-flex; flex-wrap:wrap; gap:.25rem; padding:.25rem; border:1px solid var(--a-border,#e5eaf2); border-radius:13px; background:var(--a-surface-alt,#f8fafc); }
+.a-segmented__item { min-height:2.35rem; padding:.45rem .85rem; border:0; border-radius:9px; background:transparent; color:var(--a-text-muted,#64748b); font:inherit; font-weight:600; cursor:pointer; }
+.a-segmented__item[aria-pressed="true"] { background:var(--a-surface,#fff); color:var(--a-text,#172033); box-shadow:0 1px 3px rgba(15,23,42,.12); }
+.a-segmented__item:focus-visible { outline:var(--a-ring-width) solid var(--a-primary-ring,rgba(37,99,235,.3)); outline-offset:2px; }
+.a-data-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; margin-block-end:.85rem; }
+.a-data-search { width:min(100%,22rem); min-height:2.65rem; padding:.55rem .8rem; border:1px solid var(--a-border,#dbe2ec); border-radius:10px; background:var(--a-surface,#fff); color:var(--a-text,#172033); font:inherit; }
+.a-sort-button { display:inline-flex; align-items:center; gap:.4rem; padding:0; border:0; background:transparent; color:inherit; font:inherit; font-weight:700; cursor:pointer; }
+.a-sort-button::after { content:'↕'; color:var(--a-text-muted,#64748b); font-size:.8em; }
+.a-sort-button[aria-sort="ascending"]::after { content:'↑'; color:var(--a-primary,#2563eb); }
+.a-sort-button[aria-sort="descending"]::after { content:'↓'; color:var(--a-primary,#2563eb); }
+.a-data-empty { padding:1.5rem; text-align:center; color:var(--a-text-muted,#64748b); }
+.a-data-count { color:var(--a-text-muted,#64748b); font-size:.875rem; font-variant-numeric:tabular-nums; }
+.a-callout { display:flex; align-items:flex-start; gap:.8rem; padding:1rem 1.1rem; border:1px solid var(--a-border,#e5eaf2); border-inline-start:4px solid var(--a-primary,#2563eb); border-radius:12px; background:var(--a-surface,#fff); }
+.a-callout--success { border-inline-start-color:var(--a-success,#16a34a); }
+.a-callout--warning { border-inline-start-color:var(--a-warning,#d97706); }
+.a-callout--danger { border-inline-start-color:var(--a-danger,#dc2626); }
+.a-progress { width:100%; height:.55rem; overflow:hidden; appearance:none; border:0; border-radius:999px; background:var(--a-surface-alt,#e9eef5); }
+.a-progress::-webkit-progress-bar { background:var(--a-surface-alt,#e9eef5); border-radius:999px; }
+.a-progress::-webkit-progress-value { background:var(--a-primary,#2563eb); border-radius:999px; }
+.a-progress::-moz-progress-bar { background:var(--a-primary,#2563eb); border-radius:999px; }
+[hidden] { display:none!important; }
+@media (prefers-reduced-motion:reduce) { .a-segmented__item,.a-progress { transition:none!important; } }

@@ -1,0 +1,11 @@
+/* Aurora UI 4.9 — app workflows and local CRUD data collections. */
+.a49-data-manager,.a49-workflow-note,.a49-action-editor{margin-top:14px;padding:14px;border:1px solid var(--a-border,#e4e9f2);border-radius:14px;background:var(--a-surface-soft,#f8faff)}
+.a49-data-grid{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(220px,1.3fr);gap:10px;margin-top:10px}
+.a49-data-grid label,.a49-action-editor label{display:grid;gap:6px;font-size:12px;font-weight:650}
+.a49-data-grid input,.a49-data-grid textarea,.a49-action-editor input,.a49-action-editor select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--a-border,#dce3ee);border-radius:9px;background:#fff;color:#17233b;font:inherit}
+.a49-data-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.a49-data-actions button,.a49-action-editor button{padding:8px 11px;border:1px solid var(--a-border,#dce3ee);border-radius:9px;background:#fff;font:inherit;font-size:12px;cursor:pointer}
+.a49-data-manager small,.a49-workflow-note p{display:block;margin:9px 0 0;color:var(--a-muted,#64748b);font-size:11px;line-height:1.5}
+.a49-action-editor{display:grid;gap:9px}.a49-action-editor b,.a49-workflow-note b{font-size:13px}
+@media(max-width:650px){.a49-data-grid{grid-template-columns:1fr}}
+
