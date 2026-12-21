@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora UI 5.4.0 — витрина компонентов</title>
+<link rel="stylesheet" href="css/aurora.css">
+</head>
+<body>
+
+<header class="au-hero">
+  <div class="u-container">
+    <span class="aur-badge aur-badge--blue">версия 5.4.0</span>
+    <h1>Aurora UI</h1>
+    <p class="au-hero__lead">Универсальный CSS/UI-фреймворк и Model Studio: карточки товаров, отелей, сотрудников и отзывов, кнопки, формы, анимации — плюс ER-редактор моделей и Data Explorer с CRUD через REST-слой. Палитра: белый, синий, оранжевый.</p>
+    <div class="u-flex u-gap-12 u-wrap">
+      <a class="aur-btn aur-btn--primary aur-btn--lg" href="studio.html">Открыть Model Studio</a>
+      <a class="aur-btn aur-btn--outline aur-btn--lg" href="#buttons">Смотреть компоненты</a>
+    </div>
+  </div>
+</header>
+
+<main class="u-container">
+
+  <section class="u-section" id="buttons">
+    <h2 class="u-h2">Кнопки</h2>
+    <p class="u-sub">Пять вариантов, два размера, состояния наведения и нажатия.</p>
+    <div class="demo-box u-flex u-gap-12 u-wrap">
+      <button type="button" class="aur-btn aur-btn--primary">Основная</button>
+      <button type="button" class="aur-btn aur-btn--accent">Акцентная</button>
+      <button type="button" class="aur-btn aur-btn--outline">С обводкой</button>
+      <button type="button" class="aur-btn aur-btn--ghost">Прозрачная</button>
+      <button type="button" class="aur-btn aur-btn--danger">Опасная</button>
+      <button type="button" class="aur-btn aur-btn--primary" disabled>Недоступна</button>
+      <button type="button" class="aur-btn aur-btn--primary aur-btn--sm">Малая</button>
+      <button type="button" class="aur-btn aur-btn--outline" id="btn-toast">Показать тост</button>
+      <button type="button" class="aur-btn aur-btn--outline" id="btn-confirm">Подтверждение</button>
+      <button type="button" class="aur-btn aur-btn--outline" id="btn-modal">Модальное окно</button>
+    </div>
+  </section>
+
+  <section class="u-section" id="rating-alerts">
+    <h2 class="u-h2">Оценки, бейджи и алерты</h2>
+    <p class="u-sub">Интерактивный рейтинг, статические звёзды, семантические уведомления.</p>
+    <div class="u-grid u-grid--2">
+      <div class="demo-box">
+        <div class="aur-alert aur-alert--info"><b>Информация</b> Model Studio 5.4.0: ER-редактор и Data Explorer доступны на отдельной странице.</div>
+        <div class="aur-alert aur-alert--warning" style="margin-top:10px"><b>Внимание</b> Гостевая роль может только просматривать данные.</div>
+        <div class="aur-alert aur-alert--success" style="margin-top:10px"><b>Успех</b> Все изменения сохраняются через REST-слой с валидацией.</div>
+        <div class="aur-alert aur-alert--danger" style="margin-top:10px"><b>Ошибка</b> Удаление связанных записей блокируется (код 409).</div>
+      </div>
+      <div class="demo-box">
+        <p class="aur-label">Ваша оценка (интерактивный рейтинг):</p>
+        <div id="rating-demo"></div>
+        <p class="u-small u-muted" id="rating-demo-value" style="margin-top:8px">Оценка пока не поставлена</p>
+        <div class="u-flex u-gap-8 u-wrap" style="margin-top:14px">
+          <span class="aur-badge aur-badge--blue">blue</span>
+          <span class="aur-badge aur-badge--orange">orange</span>
+          <span class="aur-badge aur-badge--gray">gray</span>
+          <span class="aur-badge aur-badge--green">green</span>
+          <span class="aur-chip">chip</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="u-section" id="products">
+    <h2 class="u-h2">Карточки товаров</h2>
+    <p class="u-sub">Данные приходят из модели products через REST-слой (Aurora Data).</p>
+    <div class="u-grid u-grid--3" id="grid-products"><div class="aur-skeleton" style="height:280px"></div></div>
+  </section>
+
+  <section class="u-section" id="hotels">
+    <h2 class="u-h2">Карточки отелей</h2>
+    <p class="u-sub">Звёзды, удобства, цена за ночь — из модели hotels.</p>
+    <div class="u-grid u-grid--3" id="grid-hotels"><div class="aur-skeleton" style="height:280px"></div></div>
+  </section>
+
+  <section class="u-section" id="team">
+    <h2 class="u-h2">Карточки сотрудников</h2>
+    <p class="u-sub">Аватары, отделы, контакты — из модели employees.</p>
+    <div class="u-grid u-grid--3" id="grid-employees"><div class="aur-skeleton" style="height:150px"></div></div>
+  </section>
+
+  <section class="u-section" id="reviews">
+    <h2 class="u-h2">Отзывы</h2>
+    <p class="u-sub">Связи отзывов с авторами, товарами и отелями разрешаются по внешним ключам.</p>
+    <div class="u-grid u-grid--3" id="grid-reviews"><div class="aur-skeleton" style="height:150px"></div></div>
+  </section>
+
+  <section class="u-section" id="forms-tabs">
+    <h2 class="u-h2">Формы и табы</h2>
+    <p class="u-sub">Поля с фокус-состояниями, переключатель, вкладки.</p>
+    <div class="u-grid u-grid--2">
+      <form class="demo-box" id="demo-form" novalidate>
+        <div class="aur-field">
+          <label class="aur-label" for="f-name">Имя</label>
+          <input class="aur-input" id="f-name" type="text" placeholder="Введите имя">
+        </div>
+        <div class="aur-field">
+          <label class="aur-label" for="f-role">Роль</label>
+          <select class="aur-select" id="f-role">
+            <option>Гость</option><option>Редактор</option><option>Администратор</option>
+          </select>
+        </div>
+        <div class="aur-field">
+          <label class="aur-label" for="f-date">Дата</label>
+          <input class="aur-input" id="f-date" type="date">
+        </div>
+        <div class="aur-field">
+          <label class="aur-switch">
+            <input type="checkbox" id="f-active" checked>
+            <span class="aur-switch__track"></span>
+            <span class="aur-switch__label">Уведомления включены</span>
+          </label>
+        </div>
+        <button type="submit" class="aur-btn aur-btn--primary">Отправить</button>
+      </form>
+      <div class="demo-box">
+        <div id="demo-tabs"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="au-footer">
+  <div class="u-container u-flex u-between u-wrap u-gap-12">
+    <span>Aurora UI 5.4.0 · MIT License</span>
+    <a href="studio.html">Model Studio: ER-редактор и Data Explorer</a>
+  </div>
+</footer>
+
+<script src="js/aurora.js"></script>
+<script src="js/data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* демо-изображения: inline SVG (без внешних CDN) */
+  function demoImage(label, c1, c2) {
+    var svg =
+      "<svg xmlns='http://www.w3.org/2000/svg' width='640' height='440'>" +
+      "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>" +
+      "<stop offset='0' stop-color='" + c1 + "'/><stop offset='1' stop-color='" + c2 + "'/>" +
+      "</linearGradient></defs>" +
+      "<rect width='640' height='440' fill='url(#g)'/>" +
+      "<circle cx='540' cy='70' r='130' fill='rgba(255,255,255,0.13)'/>" +
+      "<circle cx='90' cy='400' r='110' fill='rgba(255,255,255,0.10)'/>" +
+      "<text x='320' y='232' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='30' font-weight='700' fill='rgba(255,255,255,0.92)'>" + label + "</text>" +
+      "</svg>";
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function avatar(name, c1, c2) {
+    var initials = name.split(' ').filter(Boolean).map(function (w) { return w[0]; }).slice(0, 2).join('');
+    var svg =
+      "<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'>" +
+      "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>" +
+      "<stop offset='0' stop-color='" + c1 + "'/><stop offset='1' stop-color='" + c2 + "'/>" +
+      "</linearGradient></defs>" +
+      "<rect width='120' height='120' fill='url(#g)'/>" +
+      "<text x='60' y='74' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='42' font-weight='700' fill='rgba(255,255,255,0.95)'>" + initials + "</text>" +
+      "</svg>";
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  var CATEGORY_COLORS = {
+    electronics: ['#3b82f6', '#1e3a8a'],
+    clothing: ['#64748b', '#1e293b'],
+    home: ['#fb923c', '#c2410c'],
+    sport: ['#2563eb', '#1e40af']
+  };
+
+  function stars(el, value) {
+    el.innerHTML = '';
+    for (var i = 1; i <= 5; i++) {
+      var span = document.createElement('span');
+      span.className = i <= Math.round(value) ? 'is-filled' : 'is-empty';
+      span.style.display = 'inline-flex';
+      span.innerHTML = Aurora.icon('star', 15);
+      el.appendChild(span);
+    }
+  }
+
+  var esc = Aurora.escapeHtml;
+  var fmt = Aurora.formatNumber;
+
+  function productCard(p) {
+    var colors = CATEGORY_COLORS[p.category] || CATEGORY_COLORS.electronics;
+    var art = document.createElement('article');
+    art.className = 'aur-card aur-card--product';
+    art.innerHTML =
+      (p.stock > 100 ? '<span class="aur-card__flag">Хит продаж</span>' : '') +
+      '<img class="aur-card__img" alt="' + esc(p.title) + '" src="' + demoImage(esc(p.category), colors[0], colors[1]) + '">' +
+      '<div class="aur-card__body">' +
+      '<h3 class="aur-card__title">' + esc(p.title) + '</h3>' +
+      '<div data-rating></div>' +
+      '<div class="aur-card__price-row"><span class="aur-card__price">' + fmt(p.price) + ' ₽</span>' +
+      '<span class="aur-card__price-old">' + fmt(Math.round(p.price * 1.2)) + ' ₽</span></div>' +
+      '<div class="aur-card__actions">' +
+      '<button type="button" class="aur-btn aur-btn--primary aur-btn--sm" data-cart>' + Aurora.icon('cart', 16) + ' В корзину</button>' +
+      '<span class="u-small u-muted">осталось ' + fmt(p.stock) + '</span>' +
+      '</div></div>';
+    Aurora.rating(art.querySelector('[data-rating]'), p.rating, { readOnly: true });
+    art.querySelector('[data-cart]').addEventListener('click', function () {
+      Aurora.toast('«' + p.title + '» добавлен в корзину', 'success');
+    });
+    return art;
+  }
+
+  function hotelCard(h) {
+    var colors = h.stars >= 5 ? ['#1e40af', '#1e3a8a'] : (h.stars >= 4 ? ['#3b82f6', '#1e40af'] : ['#fb923c', '#ea580c']);
+    var chips = (Array.isArray(h.amenities) ? h.amenities : []).slice(0, 4).map(function (a) {
+      return '<span class="aur-chip">' + esc(a) + '</span>';
+    }).join('');
+    var art = document.createElement('article');
+    art.className = 'aur-card aur-card--hotel';
+    art.innerHTML =
+      '<img class="aur-card__img" alt="' + esc(h.name) + '" src="' + demoImage(esc(h.city), colors[0], colors[1]) + '">' +
+      '<div class="aur-card__body">' +
+      '<h3 class="aur-card__title">' + esc(h.name) + '</h3>' +
+      '<div class="aur-card__location">' + Aurora.icon('pin', 15) + esc(h.city) + ', ' + esc(h.country || '') + '</div>' +
+      '<div class="aur-card__stars" data-stars></div>' +
+      '<div class="aur-card__chips">' + chips + '</div>' +
+      '<div class="aur-card__price-note">от <b>' + fmt(h.pricePerNight) + ' ₽</b> / ночь</div>' +
+      '<div class="aur-card__actions"><button type="button" class="aur-btn aur-btn--accent aur-btn--sm">Забронировать</button></div>' +
+      '</div>';
+    stars(art.querySelector('[data-stars]'), h.stars);
+    art.querySelector('.aur-card__actions .aur-btn').addEventListener('click', function () {
+      Aurora.toast('Бронирование «' + h.name + '» открыто', 'info');
+    });
+    return art;
+  }
+
+  function employeeCard(emp) {
+    var colors = emp.department === 'design' ? ['#fb923c', '#c2410c'] : (emp.department === 'engineering' ? ['#3b82f6', '#1e3a8a'] : ['#2563eb', '#1e40af']);
+    var art = document.createElement('article');
+    art.className = 'aur-card aur-card--employee';
+    art.innerHTML =
+      '<div class="aur-card__body">' +
+      '<img class="aur-card__avatar" alt="' + esc(emp.fullName) + '" src="' + avatar(emp.fullName, colors[0], colors[1]) + '">' +
+      '<div>' +
+      '<h3 class="aur-card__title">' + esc(emp.fullName) + '</h3>' +
+      '<p class="aur-card__role">' + esc(emp.position) + '</p>' +
+      '<div class="aur-card__meta"><span class="aur-badge aur-badge--blue">' + esc(emp.department) + '</span>' +
+      (emp.salary ? '<span class="aur-badge aur-badge--orange">' + fmt(emp.salary) + ' ₽/мес</span>' : '') + '</div>' +
+      '<div class="aur-card__contacts">' +
+      '<span class="aur-card__contact">' + Aurora.icon('mail', 14) + esc(emp.email) + '</span>' +
+      '<span class="aur-card__contact">' + Aurora.icon('user', 14) + 'в штате с ' + esc(emp.hiredAt) + '</span>' +
+      '</div></div></div>';
+    return art;
+  }
+
+  function reviewCard(r, authorName, targetLabel) {
+    var art = document.createElement('article');
+    art.className = 'aur-card aur-card--review';
+    art.innerHTML =
+      '<div class="aur-card__body">' +
+      '<div class="aur-card__quote">' + Aurora.icon('quote', 26) + '</div>' +
+      '<p class="aur-card__text">' + esc(r.text) + '</p>' +
+      '<div data-rating></div>' +
+      '<div class="aur-card__footer">' +
+      '<img class="aur-card__avatar--sm" alt="' + esc(authorName) + '" src="' + avatar(authorName, '#3b82f6', '#1e3a8a') + '">' +
+      '<div><div class="aur-card__author">' + esc(authorName) + '</div>' +
+      '<div class="aur-card__date">' + esc(r.date) + (targetLabel ? ' · ' + esc(targetLabel) : '') + '</div>' +
+      '</div></div></div>';
+    Aurora.rating(art.querySelector('[data-rating]'), r.rating, { readOnly: true });
+    return art;
+  }
+
+  /* загрузка реальных данных через REST-слой */
+  Promise.all([
+    Aurora.Data.api.list('products', { perPage: 6 }),
+    Aurora.Data.api.list('hotels', { perPage: 6 }),
+    Aurora.Data.api.list('employees', { perPage: 3 }),
+    Aurora.Data.api.list('reviews', { perPage: 6 }),
+    Aurora.Data.api.list('users', { perPage: 100 })
+  ]).then(function (results) {
+    var products = results[0].items;
+    var hotels = results[1].items;
+    var employees = results[2].items;
+    var reviews = results[3].items;
+    var users = {};
+    results[4].items.forEach(function (u) { users[u.id] = u; });
+    var productsMap = {};
+    products.forEach(function (p) { productsMap[p.id] = p; });
+    var hotelsMap = {};
+    hotels.forEach(function (h) { hotelsMap[h.id] = h; });
+
+    var gp = document.getElementById('grid-products');
+    gp.innerHTML = '';
+    products.forEach(function (p) { gp.appendChild(productCard(p)); });
+
+    var gh = document.getElementById('grid-hotels');
+    gh.innerHTML = '';
+    hotels.forEach(function (h) { gh.appendChild(hotelCard(h)); });
+
+    var ge = document.getElementById('grid-employees');
+    ge.innerHTML = '';
+    employees.forEach(function (emp) { ge.appendChild(employeeCard(emp)); });
+
+    var gr = document.getElementById('grid-reviews');
+    gr.innerHTML = '';
+    reviews.forEach(function (r) {
+      var author = users[r.authorId] ? users[r.authorId].name : r.authorId;
+      var target = '';
+      if (r.productId && productsMap[r.productId]) target = productsMap[r.productId].title;
+      else if (r.hotelId && hotelsMap[r.hotelId]) target = hotelsMap[r.hotelId].name;
+      gr.appendChild(reviewCard(r, author, target));
+    });
+  }).catch(function (e) {
+    Aurora.toast('Не удалось загрузить демо-данные: ' + e.message, 'error');
+  });
+
+  /* интерактивные элементы */
+  Aurora.rating(document.getElementById('rating-demo'), 0, {
+    onUpdate: function (v) {
+      document.getElementById('rating-demo-value').textContent = 'Ваша оценка: ' + v + ' из 5';
+      Aurora.toast('Спасибо за оценку: ' + v + ' из 5', 'success');
+    }
+  });
+
+  document.getElementById('btn-toast').addEventListener('click', function () {
+    Aurora.toast('Это тост-уведомление Aurora UI. Нажмите, чтобы закрыть.', 'info');
+  });
+
+  document.getElementById('btn-confirm').addEventListener('click', function () {
+    Aurora.confirm({
+      title: 'Удалить запись?',
+      message: 'Это демонстрация диалога подтверждения с опасным действием.',
+      okLabel: 'Удалить',
+      danger: true
+    }).then(function (yes) {
+      if (yes) Aurora.toast('Действие подтверждено (демо)', 'success');
+    });
+  });
+
+  document.getElementById('btn-modal').addEventListener('click', function () {
+    var content = document.createElement('div');
+    content.innerHTML = '<p class="aur-modal__text">Модальные окна Aurora UI поддерживают закрытие по Esc, клику по фону и кнопке. Фокус автоматически попадает в первое поле.</p>' +
+      '<div class="aur-field u-mt-16"><label class="aur-label" for="m-note">Заметка</label><input class="aur-input" id="m-note" type="text" placeholder="Что-нибудь важное"></div>';
+    Aurora.modal({ title: 'Пример модального окна', content: content, width: 520 });
+  });
+
+  document.getElementById('demo-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    if (!name) {
+      Aurora.toast('Введите имя — форма прошла клиентскую проверку', 'warning');
+      return;
+    }
+    Aurora.toast('Форма отправлена: ' + name, 'success');
+  });
+
+  Aurora.tabs(document.getElementById('demo-tabs'), [
+    { title: 'Описание', content: '<p>Aurora UI — универсальный фреймворк интерфейсов с дизайн-системой на белом, синем и оранжевом. Компоненты собираются из дизайн-токенов CSS-переменных.</p>' },
+    { title: 'Компоненты', content: '<p>Кнопки, бейджи, карточки (товары, отели, сотрудники, отзывы), рейтинг, алерты, формы, таблицы, модальные окна, тосты, табы, скелетоны, ER-редактор и Data Explorer.</p>' },
+    { title: 'Технологии', content: '<p>Чистые HTML, CSS и JavaScript без внешних CDN. Иконки — inline SVG, изображения демо — inline SVG data-URI. Данные — REST-слой Aurora Server с RBAC.</p>' }
+  ]);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora UI 5.4.0 — Model Studio</title>
+<link rel="stylesheet" href="css/aurora.css">
+</head>
+<body>
+
+<header class="au-topbar">
+  <div class="u-container u-flex u-gap-12 u-center-v u-wrap">
+    <span class="au-logo">Aurora UI</span>
+    <span class="aur-badge aur-badge--orange">5.4.0 · Model Studio</span>
+    <span class="u-flex-spacer"></span>
+    <label class="au-role-label" for="role-select">Роль:</label>
+    <select id="role-select" class="aur-select au-role-select">
+      <option value="guest">Гость</option>
+      <option value="editor">Редактор</option>
+      <option value="admin">Администратор</option>
+    </select>
+    <a class="aur-btn aur-btn--ghost aur-btn--sm" href="index.html">Витрина компонентов</a>
+  </div>
+</header>
+
+<main class="u-container u-studio-main">
+
+  <section class="studio-panel">
+    <div class="studio-panel__head">
+      <h2>ER-редактор модели</h2>
+      <p>Карточки таблиц строятся из реальных моделей Aurora Data. Связи: 1:N (оранжевые) и 0:1 (синие пунктирные). Перетаскивание мышью и касанием, стрелки клавиатуры, авто-раскладка, зум.</p>
+    </div>
+    <div id="er-diagram"></div>
+  </section>
+
+  <section class="studio-panel">
+    <div class="studio-panel__head">
+      <h2>Data Explorer</h2>
+      <p>CRUD через REST-слой с проверкой RBAC: guest — чтение, editor — создание и изменение, admin — удаление. Типизированные формы, пагинация по 25 записей, поиск.</p>
+    </div>
+    <div id="data-explorer"></div>
+  </section>
+
+</main>
+
+<footer class="au-footer">
+  <div class="u-container">Aurora UI 5.4.0 · MIT License · Палитра: белый, синий, оранжевый</div>
+</footer>
+
+<script src="js/aurora.js"></script>
+<script src="js/data.js"></script>
+<script src="js/er-diagram.js"></script>
+<script src="js/data-explorer.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var explorer = new Aurora.DataExplorer('#data-explorer', {
+    onChange: function () { diagram.refresh(); }
+  });
+
+  var diagram = new Aurora.ERDiagram('#er-diagram', {
+    onSelectModel: function (name) {
+      explorer.selectModel(name);
+      document.getElementById('data-explorer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  var roleSelect = document.getElementById('role-select');
+  roleSelect.value = Aurora.Data.Auth.user.role;
+  roleSelect.addEventListener('change', function () {
+    var u = Aurora.Data.Auth.loginAs(roleSelect.value);
+    Aurora.toast('Роль изменена: ' + u.name + ' (' + u.role + ')', 'info');
+    explorer.refresh();
+  });
+})();
+</script>
+
+</body>
+</html>

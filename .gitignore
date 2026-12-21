@@ -3,3 +3,6 @@ node_modules/
 *.tmp
 .DS_Store
 **/.data/
+*.log
+release/
+*.zip

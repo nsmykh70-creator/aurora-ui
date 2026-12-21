@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.4.0 — Model Studio: ER-редактор и Data Explorer (текущая версия)
+
+### Добавлено
+- **ER-редактор моделей** (`studio.html`, `js/er-diagram.js`): карточки таблиц из реальных моделей Aurora Data, поля с пометками PK / FK / обязательное (*) / уникальное (U), связи hasMany (1:N, оранжевые) и belongsTo (0:1, синие пунктирные) с подписями кардинальности, авто-раскладка, зум 50–150 %, панель деталей модели, сохранение раскладки в localStorage.
+- **Перемещение карточек** мышью, касанием (Pointer Events) и клавиатурой (стрелки; Shift — шаг 50 px).
+- **Data Explorer** (`js/data-explorer.js`): CRUD через REST-слой с RBAC, типизированные формы (текст, число, дата, enum, переключатель, JSON, select внешних ключей), пагинация 25 записей на страницу, поиск, отображение внешних ключей именами связанных записей, ошибки API (403/404/409/422) тостами и под полями.
+- **REST-слой Aurora Server (in-browser, `js/data.js`)**: `GET /api/models`, `GET/POST /api/{model}`, `GET/PUT/DELETE /api/{model}/{id}`; валидация (обязательность auto-полей пропускается, типы, диапазоны, уникальность, внешние ключи, JSON); ссылочная целостность (409 при обязательной связи, обнуление необязательной); журнал аудита.
+- **RBAC-матрица**: guest — чтение; editor — создание/изменение; admin — удаление (действия блокируются и на UI, и на сервере).
+- **Дизайн-система Model Studio** (`css/aurora.css`): токены белый/синий/оранжевый (лиловые и фиолетовые исключены), утилиты, компоненты и лёгкая витрина `showcase.html` с данными из REST-слоя.
+- **Тесты**: `tests/aurora.test.js` — 22 проверки REST/валидации/RBAC/целостности/пагинации; `tests/check-html.js` — дубликаты ID и целостность ресурсов для index/studio/showcase. Скрипт `npm run test:studio`.
+
+### Сохранено (обратная совместимость 5.3)
+- Витрина `index.html`, визуальный редактор, документация `docs.html`, сервер `server/` (SQL CRUD/RBAC), полный набор тестов 5.3 — без изменений, кроме: версия в шапке витрины v5.0 → v5.4 и добавлены ссылки на Model Studio.
+
+## 5.2.1
 ## 5.2.1
 - Model definitions now provision physical PostgreSQL/MySQL tables with typed columns.
 - Schema evolution is additive-only: new fields are added without silently dropping or altering stored data.
