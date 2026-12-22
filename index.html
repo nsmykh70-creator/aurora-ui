@@ -67,9 +67,9 @@
 <header class="a-navbar">
   <div class="a-navbar__inner">
     <a href="#top" class="a-navbar__brand"><span class="a-navbar__logo">A</span> Aurora&nbsp;UI</a>
-    <span class="a-badge">v5.4</span>
+    <span class="a-badge">v5.5</span>
     <div class="a-navbar__actions">
-      <nav class="a42-nav" aria-label="Главная навигация"><a href="studio.html">Model Studio</a><a href="docs.html">Документация</a><a href="#component-library">Компоненты</a><a href="#builder">Редактор</a><a href="#examples">Примеры</a></nav><a class="a-btn a-btn--primary a-btn--sm" href="studio.html">Model Studio 5.4</a>
+      <nav class="a42-nav" aria-label="Главная навигация"><a href="studio.html">Model Studio</a><a href="docs.html">Документация</a><a href="#component-library">Компоненты</a><a href="#builder">Редактор</a><a href="#v55">Компоненты 5.5</a><a href="#examples">Примеры</a></nav><a class="a-btn a-btn--primary a-btn--sm" href="studio.html">Model Studio</a>
       <button class="a-btn a-btn--outline a-btn--sm" data-a-toast="info" data-a-toast-title="Aurora UI" data-a-toast-text="Подключите aurora-ui.css к своему проекту — и все компоненты готовы.">
         <svg class="a-icon a-icon--sm"><use href="#i-copy"/></svg> CSS-файл
       </button>
@@ -1821,15 +1821,158 @@
     </div>
   </section>
 
+  <section class="a-section" id="v55" data-reveal>
+    <div class="a-section__head"><div><div class="a-eyebrow">AURORA UI 5.5 · ALPHA 1</div><h2 class="a-section__title">Компоненты 5.5 — первая партия</h2><p class="a-section__desc">Drawer, Popover, Context Menu, Tree View, Timeline, Breadcrumbs, Sidebar, Skeleton, Spinner, Alerts и Upload — единый API <code>Aurora.v55</code>, клавиатурная навигация и ARIA, на токенах темы, без внешних CDN.</p></div></div>
+    <div class="a55-demo-grid">
+
+      <div class="a55-demo">
+        <h3>Drawer</h3>
+        <p>Боковая панель с фокус-ловушкой; Esc и клик по фону закрывают.</p>
+        <button type="button" class="a-btn a-btn--primary" data-a55-drawer-open="a55demo-drawer">Открыть панель</button>
+      </div>
+
+      <div class="a55-demo">
+        <h3>Popover</h3>
+        <p>Позиционируется к триггеру, закрывается кликом вне и Esc.</p>
+        <button type="button" class="a-btn a-btn--outline a-btn--sm" data-a55-popover="a55demo-pop">Что такое Data Explorer?</button>
+      </div>
+
+      <div class="a55-demo">
+        <h3>Context Menu</h3>
+        <p>Кастомное меню с клавиатурной навигацией.</p>
+        <div class="a55-demo-area" data-a55-menu="a55demo-menu">Кликните здесь правой кнопкой мыши</div>
+      </div>
+
+      <div class="a55-demo">
+        <h3>Tree View</h3>
+        <p>Стрелки, Home/End, roving tabindex.</p>
+        <ul class="a55-tree" data-a55-tree>
+          <li class="a55-tree__item">
+            <button type="button" class="a55-tree__row"><span class="a55-tree__caret" aria-hidden="true">▸</span><span>Проекты</span><span class="a55-tree__count">2</span></button>
+            <ul class="a55-tree__branch" hidden>
+              <li class="a55-tree__item"><button type="button" class="a55-tree__row"><span class="a55-tree__caret a55-tree__caret--leaf" aria-hidden="true">▸</span><span>Интернет-магазин</span></button></li>
+              <li class="a55-tree__item"><button type="button" class="a55-tree__row"><span class="a55-tree__caret a55-tree__caret--leaf" aria-hidden="true">▸</span><span>CRM для отелей</span></button></li>
+            </ul>
+          </li>
+          <li class="a55-tree__item">
+            <button type="button" class="a55-tree__row"><span class="a55-tree__caret" aria-hidden="true">▸</span><span>Аналитика</span></button>
+            <ul class="a55-tree__branch">
+              <li class="a55-tree__item"><button type="button" class="a55-tree__row"><span class="a55-tree__caret a55-tree__caret--leaf" aria-hidden="true">▸</span><span>Отчёты за квартал</span></button></li>
+              <li class="a55-tree__item"><button type="button" class="a55-tree__row"><span class="a55-tree__caret a55-tree__caret--leaf" aria-hidden="true">▸</span><span>Дашборды</span><span class="a55-tree__count">4</span></button></li>
+            </ul>
+          </li>
+          <li class="a55-tree__item">
+            <button type="button" class="a55-tree__row"><span class="a55-tree__caret" aria-hidden="true">▸</span><span>Архив</span></button>
+            <ul class="a55-tree__branch" hidden>
+              <li class="a55-tree__item"><button type="button" class="a55-tree__row"><span class="a55-tree__caret a55-tree__caret--leaf" aria-hidden="true">▸</span><span>Кампании 2024</span></button></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="a55-demo">
+        <h3>Timeline</h3>
+        <p>Вертикальная лента событий.</p>
+        <ul class="a55-timeline">
+          <li class="a55-timeline__item a55-timeline__item--done"><span class="a55-timeline__dot" aria-hidden="true"></span><div class="a55-timeline__date">15 декабря</div><h4 class="a55-timeline__title">Схема моделей согласована</h4><p>Поля, связи и индексы утверждены.</p></li>
+          <li class="a55-timeline__item a55-timeline__item--done"><span class="a55-timeline__dot" aria-hidden="true"></span><div class="a55-timeline__date">20 декабря</div><h4 class="a55-timeline__title">Миграции применены</h4><p>Физические таблицы созданы без ошибок.</p></li>
+          <li class="a55-timeline__item a55-timeline__item--accent"><span class="a55-timeline__dot" aria-hidden="true"></span><div class="a55-timeline__date">Сейчас</div><h4 class="a55-timeline__title">Data Explorer в тестировании</h4><p>Пагинация, поиск и формы проверяются.</p></li>
+          <li class="a55-timeline__item"><span class="a55-timeline__dot" aria-hidden="true"></span><div class="a55-timeline__date">Январь</div><h4 class="a55-timeline__title">Генерация join-таблиц</h4><p>Связи многие-ко-многим.</p></li>
+        </ul>
+      </div>
+
+      <div class="a55-demo">
+        <h3>Breadcrumbs и Alerts</h3>
+        <p>Навигационная цепочка и уведомления с закрытием.</p>
+        <ul class="a55-breadcrumbs" aria-label="Хлебные крошки">
+          <li><a href="#top">Главная</a></li>
+          <li><a href="#component-library">Компоненты</a></li>
+          <li><span aria-current="page">Компоненты 5.5</span></li>
+        </ul>
+        <div class="a-stack" style="--a-stack-gap:10px;margin-top:14px">
+          <div class="a55-alert a55-alert--info"><div><p class="a55-alert__title">Подключение</p><p>Model Studio доступна по кнопке в шапке.</p></div><button type="button" class="a55-alert__close" data-a55-alert-dismiss aria-label="Скрыть уведомление">×</button></div>
+          <div class="a55-alert a55-alert--success"><div><p class="a55-alert__title">Готово</p><p>Модель сохранена, таблица создана.</p></div><button type="button" class="a55-alert__close" data-a55-alert-dismiss aria-label="Скрыть уведомление">×</button></div>
+          <div class="a55-alert a55-alert--warning"><div><p class="a55-alert__title">Внимание</p><p>Файл больше лимита не будет добавлен.</p></div><button type="button" class="a55-alert__close" data-a55-alert-dismiss aria-label="Скрыть уведомление">×</button></div>
+          <div class="a55-alert a55-alert--danger"><div><p class="a55-alert__title">Ошибка</p><p>Не удалось удалить запись со связями.</p></div><button type="button" class="a55-alert__close" data-a55-alert-dismiss aria-label="Скрыть уведомление">×</button></div>
+        </div>
+      </div>
+
+      <div class="a55-demo">
+        <h3>Skeleton и Spinner</h3>
+        <p>Плейсхолдеры загрузки; анимация уважает prefers-reduced-motion.</p>
+        <div class="a55-row">
+          <div class="a55-skeleton a55-skeleton--avatar"></div>
+          <div style="flex:1"><div class="a55-skeleton a55-skeleton--title"></div><div class="a55-skeleton a55-skeleton--text" style="width:92%"></div><div class="a55-skeleton a55-skeleton--text" style="width:70%"></div></div>
+        </div>
+        <p style="margin:14px 0 0"><span class="a55-spinner a55-spinner--sm" role="img" aria-label="Загрузка"></span>&nbsp;&nbsp;<span class="a55-spinner" role="img" aria-label="Загрузка"></span>&nbsp;&nbsp;<span class="a55-spinner a55-spinner--lg a55-spinner--orange" role="img" aria-label="Загрузка"></span></p>
+      </div>
+
+      <div class="a55-demo">
+        <h3>Upload</h3>
+        <p>Drag&amp;drop с лимитами; файлы не покидают браузер.</p>
+        <div data-a55-upload data-max-size="1048576" data-max-files="3">
+          <div class="a55-upload__drop" role="button" tabindex="0">Перетащите файлы сюда или нажмите для выбора<small>до 1 МБ на файл, не более 3 файлов</small></div>
+          <input class="a55-upload__input" type="file" multiple accept="image/*,.pdf,.txt" aria-label="Выбрать файлы">
+          <p class="a55-upload__hint" hidden></p>
+          <ul class="a55-upload__list" aria-live="polite"></ul>
+        </div>
+      </div>
+
+      <div class="a55-demo" style="grid-column: 1 / -1">
+        <h3>Sidebar</h3>
+        <p>Панель разделов; на экранах до 768px скрывается и открывается классом is-open.</p>
+        <div class="a55-layout">
+          <aside class="a55-sidebar">
+            <span class="a55-sidebar__brand">Aurora Admin</span>
+            <span class="a55-sidebar__label">Разделы</span>
+            <a class="a55-sidebar__link is-active" href="#v55">Обзор</a>
+            <a class="a55-sidebar__link" href="#v55">Модели</a>
+            <a class="a55-sidebar__link" href="#v55">Отчёты</a>
+            <a class="a55-sidebar__link" href="#v55">Настройки</a>
+          </aside>
+          <div class="a55-layout__main">Основная область интерфейса. Компоненты 5.5 построены на токенах темы, поэтому корректно работают в светлой и тёмной темах.</div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
   <footer class="a-footer">
-      <span><b class="a-text-secondary">Aurora UI v5.3</b> — демонстрация дизайн-системы с компонентами для работы с данными, адаптивными паттернами и доступными взаимодействиями.</span>
+      <span><b class="a-text-secondary">Aurora UI v5.5</b> — демонстрация дизайн-системы с компонентами для работы с данными, адаптивными паттернами и доступными взаимодействиями.</span>
       <a class="a-btn a-btn--ghost a-btn--sm" href="#top">Наверх ↑</a>
     </footer>
 
   </main>
 </div>
 
-<!-- Модальные окна -->
+<!-- Модальные окна и оверлеи 5.5. Оверлеи лежат на уровне body: transform-предок (data-reveal) ломает position:fixed -->
+<div class="a55-drawer" id="a55demo-drawer">
+  <button type="button" class="a55-drawer__backdrop" data-a55-drawer-close tabindex="-1" aria-label="Закрыть панель"></button>
+  <div class="a55-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="a55demo-drawer-title">
+    <div class="a55-drawer__head"><h3 class="a55-drawer__title" id="a55demo-drawer-title">Новая запись</h3><button type="button" class="a55-iconbtn" data-a55-drawer-close aria-label="Закрыть панель">×</button></div>
+    <div class="a55-drawer__body">
+      <div class="a55-field"><label for="a55demo-name">Название</label><input id="a55demo-name" type="text" placeholder="Например, Кофемашина Morning Brew"></div>
+      <div class="a55-field"><label for="a55demo-cat">Категория</label><select id="a55demo-cat"><option>Электроника</option><option>Для дома</option><option>Одежда</option></select></div>
+      <div class="a55-field"><label for="a55demo-note">Заметка</label><input id="a55demo-note" type="text" placeholder="Необязательно"></div>
+    </div>
+    <div class="a55-drawer__foot"><button type="button" class="a-btn" data-a55-drawer-close>Отмена</button><button type="button" class="a-btn a-btn--primary" data-a55-autofocus>Сохранить</button></div>
+  </div>
+</div>
+
+<div class="a55-popover" id="a55demo-pop">
+  <p class="a55-popover__title">Data Explorer</p>
+  <p>Просмотр и редактирование записей моделей с типизированными формами, пагинацией и поиском. Откройте <a href="studio.html">Model Studio</a>.</p>
+</div>
+
+<div class="a55-menu" id="a55demo-menu" role="menu" aria-label="Действия с записью">
+  <button type="button" class="a55-menu__item" role="menuitem">Открыть</button>
+  <button type="button" class="a55-menu__item" role="menuitem">Переименовать</button>
+  <button type="button" class="a55-menu__item" role="menuitem">Дублировать</button>
+  <div class="a55-menu__sep" role="separator"></div>
+  <button type="button" class="a55-menu__item a55-menu__item--danger" role="menuitem">Удалить</button>
+</div>
+
 <div class="a-modal" id="m-invite" role="dialog" aria-modal="true" aria-labelledby="m-invite-t">
   <div class="a-modal__backdrop" data-a-modal-close></div>
   <div class="a-modal__dialog">

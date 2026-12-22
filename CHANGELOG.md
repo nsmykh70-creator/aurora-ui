@@ -1,6 +1,17 @@
 # Changelog
 
-## 5.4.0 — Model Studio: ER-редактор и Data Explorer (текущая версия)
+## 5.5.0-alpha.1 — первая партия компонентов 5.5.0 (в разработке)
+
+### Добавлено
+- **Drawer** (`data-a55-drawer-open`/`data-a55-drawer-close`, `Aurora.v55.drawer.open/close`): боковая панель с фокус-ловушкой, Esc, блокировкой прокрутки; на экранах ≤640px превращается в нижний лист.
+- **Popover** (`data-a55-popover`): позиционирование вверх/вниз по свободному месту, закрытие по клику вне, Esc и прокрутке; `aria-haspopup`/`aria-expanded`.
+- **Context Menu** (`data-a55-menu`): кастомное контекстное меню, клавиши ↑/↓/Home/End/Enter, закрытие по Esc, клику вне и прокрутке.
+- **Tree View** (`data-a55-tree`): progressive enhancement вложенных списков — раскрытие, выбор, клавиши ↑/↓/←/→/Home/End, roving tabindex, роли `tree`/`treeitem`.
+- **CSS-компоненты на токенах темы** (`src/css/14-v55-components.css`): Timeline, Breadcrumbs, Sidebar (с мобильным поведением), Skeleton, Spinner, Alerts (4 варианта с закрытием), Upload — поддержка тёмной темы и prefers-reduced-motion.
+- **Upload** (`data-a55-upload` + `data-max-size`/`data-max-files`): drag&drop, список файлов с размерами и удалением, лимиты; файлы не покидают браузер.
+- **Тесты**: `tests/v55-components.test.js` — 13 проверок сборки и демо-секции; демонстрация «Компоненты 5.5» в `index.html`.
+
+## 5.4.0 — Model Studio: ER-редактор и Data Explorer (выпущена, релиз v5.4.0)
 
 ### Добавлено
 - **ER-редактор моделей** (`studio.html`, `js/er-diagram.js`): карточки таблиц из реальных моделей Aurora Data, поля с пометками PK / FK / обязательное (*) / уникальное (U), связи hasMany (1:N, оранжевые) и belongsTo (0:1, синие пунктирные) с подписями кардинальности, авто-раскладка, зум 50–150 %, панель деталей модели, сохранение раскладки в localStorage.

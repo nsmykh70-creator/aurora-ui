@@ -1,6 +1,6 @@
 {
   "name": "aurora-ui",
-  "version": "5.4.0",
+  "version": "5.5.0-alpha.1",
   "description": "Design system, visual builder and Model Studio (ER diagram editor + Data Explorer) with SQL-backed model tables and persistent authentication",
   "license": "MIT",
   "type": "commonjs",
@@ -30,8 +30,8 @@
   ],
   "scripts": {
     "build": "node build.js",
-    "check": "node --check aurora-ui.js && node --check build.js && node --check server/aurora-server.js && node --check server/database.js && node --check server/migrate.js && node --check src/js/aurora-ui.v50.js && node --check js/aurora.js && node --check js/data.js && node --check js/er-diagram.js && node --check js/data-explorer.js",
-    "test": "node tests/smoke.test.js && node tests/v49-api.test.js && node tests/v50-backend.test.js && node tests/v50-sdk.test.js && node tests/v51-database.test.js && node tests/v52-auth.test.js && node tests/v52-models.test.js && node tests/v53-relations.test.js && node tests/aurora.test.js && node tests/check-html.js",
+    "check": "node --check aurora-ui.js && node --check build.js && node --check server/aurora-server.js && node --check server/database.js && node --check server/migrate.js && node --check src/js/aurora-ui.v50.js && node --check js/aurora.js && node --check js/data.js && node --check js/er-diagram.js && node --check js/data-explorer.js && node --check src/js/aurora-ui.v55.js",
+    "test": "node tests/smoke.test.js && node tests/v49-api.test.js && node tests/v50-backend.test.js && node tests/v50-sdk.test.js && node tests/v51-database.test.js && node tests/v52-auth.test.js && node tests/v52-models.test.js && node tests/v53-relations.test.js && node tests/v55-components.test.js && node tests/aurora.test.js && node tests/check-html.js",
     "test:studio": "node tests/aurora.test.js && node tests/check-html.js",
     "start:server": "node server/aurora-server.js",
     "db:migrate": "node server/migrate.js"
